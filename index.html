@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PoliTo Study Hub</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#eaf1fa;background:#0d1521;font:16px/1.55 Arial,Roboto,sans-serif}main{max-width:1120px;width:90%;margin:auto}header,section,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #293847}header b{letter-spacing:.04em}small,footer,p{color:#afbed1}small{font-size:14px}h1{font-size:clamp(35px,6vw,63px);letter-spacing:-.055em;line-height:1.12;margin:38px 0 12px}p{margin:0 0 18px}a{color:inherit;text-decoration:none}input{font:inherit;width:100%;padding:14px 18px;border:1px solid #35485f;background:#131f2f;color:white;border-radius:12px}input::placeholder{color:#9eafc3}section{margin:28px 0 15px}h2{font-size:21px;margin:0}#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,302px),1fr));gap:16px}article{display:flex;flex-direction:column;background:#162334;border:1px solid #2a3a50;border-radius:18px;padding:22px}article:hover{border-color:var(--tone)}article p{font-size:15px;flex:1}h3{margin:16px 0 9px;font-size:21px;line-height:1.24;letter-spacing:-.02em}article a,svg,#resume,header b{color:var(--tone,#78dfc4)}progress{width:100%;height:6px;appearance:none;border:0;background:#33445a;margin:9px 0 15px}progress::-webkit-progress-bar{background:#33445a}progress::-webkit-progress-value{background:var(--tone)}footer{font-size:14px;padding:26px 0 38px}#matches a{display:block;border-bottom:1px solid #344556;padding:12px}a:hover{text-decoration:underline}#matches small{display:block}#resume:empty{display:none}
-body{background-image:linear-gradient(#83bcff08 1px,transparent 1px),linear-gradient(90deg,#83bcff08 1px,transparent 1px);background-size:34px 34px}
+article{position:relative;cursor:pointer}article h3 a{color:inherit}article h3 a::after{content:"";position:absolute;inset:0;border-radius:18px}article h3 a:focus-visible::after{outline:2px solid var(--tone);outline-offset:3px}article .row a{position:relative;z-index:1;margin-top:14px}article progress{margin-bottom:0}
 article{transition:transform .24s ease,border-color .24s,box-shadow .24s;background-image:radial-gradient(300px circle at var(--x,-400px) var(--y,-400px),color-mix(in srgb,var(--tone) 10%,transparent),transparent)}
 article:focus-within,article:hover{box-shadow:0 12px 30px #04091455;border-color:var(--tone)}
-.three{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:5px 11px;border:1px solid currentColor;font-size:14px;font-weight:bold}
+
 @media(prefers-reduced-motion:no-preference) and (hover:hover){article:hover{transform:translateY(-4px)}article:hover svg{filter:drop-shadow(0 0 7px currentColor)}}
 </style>
 <main><header><b>◈ &nbsp; STUDY HUB</b><small id="total"></small></header>
@@ -22,21 +22,15 @@ const count=lessons.filter((_,i)=>get(name+i)==='1').length
 sum+=count
 const last=+get('last'+name)
 if(get('hubLast')===name&&lessons[last-1]){el('resume').textContent='Resume '+name+' · Lesson '+last+' →';el('resume').href=id+'.html?lesson='+last}
-return '<article style="--tone:'+color+'"><div class="row"><svg width="51" height="48" viewBox="0 0 58 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg><small>'+count+' / 15 complete</small></div><h3>'+name+'</h3><p>'+desc+'</p><progress aria-label="'+name+'" value="'+count+'" max="15"></progress><div class="row"><a href="'+id+'.html">Open course →</a>'+(lessons[last-1]?'<a href="'+id+'.html?lesson='+last+'">Resume '+last+'</a>':'')+'</div></article>'
+return '<article style="--tone:'+color+'"><div class="row"><svg width="51" height="48" viewBox="0 0 58 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg><small>'+count+' / 15 complete</small></div><h3><a href="'+id+'.html">'+name+'</a></h3><p>'+desc+'</p><progress aria-label="'+name+'" value="'+count+'" max="15"></progress><div class="row">'+(lessons[last-1]?'<a href="'+id+'.html?lesson='+last+'">Resume '+last+'</a>':'')+'</div></article>'
 }).join('')
 el('total').textContent=sum+' of 75 lessons complete'
 }
 el('search').oninput=()=>{const q=el('search').value.toLowerCase().trim();el('matches').innerHTML=q?courses.flatMap(([id,name,,, ,lessons])=>lessons.map((t,i)=>(name+' '+t).toLowerCase().includes(q)?'<a href="'+id+'.html?lesson='+(i+1)+'"><small>'+name+' · '+(i+1)+'</small>'+t+'</a>':'')).join('')||'<p>No matching lessons.</p>':''}
 function renderHub(){
 refresh()
-for(const [i,card] of [...el('list').children].entries()){
-const id=courses[i][0]
-if(id==='physics'||id==='analysis'){
-const link=document.createElement('a')
-link.className='three';link.href=id+'.html?lesson='+(id==='physics'?8:5)+'&model=1'
-link.textContent=id==='physics'?'↻  3D helix':'↻  3D saddle'
-card.querySelector('.row').append(link)
-}
+for(const card of el('list').children){
+
 card.onpointermove=e=>{const r=card.getBoundingClientRect();card.style.setProperty('--x',e.clientX-r.left+'px');card.style.setProperty('--y',e.clientY-r.top+'px')}
 card.onpointerleave=()=>card.style.removeProperty('--x')
 }
