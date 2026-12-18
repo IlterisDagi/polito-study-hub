@@ -185,7 +185,7 @@ body .readPane{box-sizing:border-box;position:fixed;z-index:96;top:var(--readerT
 body .readPane[hidden],body .readRail [hidden]{display:none!important}
 body .readPane .readHead{display:flex;align-items:center;gap:6px;margin-bottom:10px;position:sticky;top:-15px;background:var(--paper);padding:8px 0;z-index:2}
 body .readHead strong{margin-right:auto;line-height:1.2;color:var(--bright)}
-body .readPane button:hover,body .readPane button[aria-pressed=true]{color:var(--paper);background:var(--green)}
+body .readPane button[aria-pressed=true]:not(.busy){color:var(--paper);background:var(--green)}
 body .readPane figure{margin:0;padding:8px}
 body .readPane .lessonViz{padding:0;overflow:hidden;background:var(--tile)}
 body .readPane .vizFrame p{background:var(--tile);margin:0;padding:12px}
@@ -197,21 +197,12 @@ body .readPane.tip .readHead strong{color:var(--tone)}
 body .readPane .readExample{background:var(--tile);border-radius:10px;padding:10px;font-size:15px}
 @media(max-width:800px){body .readPane:not(.tip){right:32px;width:calc(100vw - 40px);padding:10px}body:has(.readRail) main .doc{padding-right:17px}body .nodePart .nodeFig{padding:7px;margin-inline:-6px}body .nodePart .tryNumber .nodeFig{margin-inline:-12px}}
 @media print{body .readRail,body .readPane{display:none!important}body .nodePart{--cv:#075d78;--ca:#694600;--cr:#903600;--bright:#111;--ink:#111;--tile:#fff}body .conceptWord{color:inherit;border:0}body .nodeFig [data-wire]{opacity:1!important}}
-body :is(.readRail,.readPane) button,body :is(.readRail,.readPane) .pullLabel,body .conceptWord,body .conceptWord .pullLabel{translate:none!important}
-body .conceptWord>.pullLabel{display:inline;vertical-align:baseline}
-body .readPane button:not(.busy){min-height:30px;padding:6px 11px;font-size:13px;border-radius:9px;cursor:pointer}
-body .readPane button[data-close]:not(.busy){width:30px;height:30px;padding:0;background:transparent;border:0;color:var(--soft);box-shadow:none}
-body .readPane button[data-close]:hover{color:var(--bright);background:var(--tile)}
 body .readPane.tip{font-size:14px;line-height:1.55;border-radius:12px;padding:12px 15px;box-shadow:0 8px 26px #0003;border-top:2px solid var(--tone)}
 body .readPane.tip .readHead{top:-12px;padding:0;margin:0;font-size:15px}
 body .readPane.tip p{margin:5px 0 10px}
 body .readPane.tip .readExample{font-size:14px;border-radius:7px;padding:8px 10px}
-body .readPane:not(.tip){transform-origin:right top;animation:openIndex .145s cubic-bezier(.18,.78,.28,1)}
-@keyframes openIndex{from{opacity:.3;transform:translateX(19px) scale(.96)}to{opacity:1;transform:none}}
-body .readRail button.folding{opacity:var(--fold);transform:scaleX(var(--fold));pointer-events:none;transition:none}
-@media screen{body .doc figure.docking{position:relative;z-index:3;transform-origin:0 0;transform:var(--flight);opacity:var(--fade);will-change:transform,opacity;pointer-events:none;transition:none;animation:none}}
 body .readRail{position:fixed;top:var(--readerTop);right:0;display:flex;flex-direction:column;align-items:flex-end;gap:2px;z-index:90;max-height:calc(100dvh - var(--readerTop) - 6px);overflow:auto;overflow-x:hidden;scrollbar-width:none;--tab:21px;--length:86px;--open:37px}
-body .readPane{scrollbar-width:thin;scrollbar-color:transparent transparent;right:calc(37px + 5px)}
+body .readPane{scrollbar-width:thin;scrollbar-color:transparent transparent}
 body .readPane:hover,body .readPane:focus-within{scrollbar-color:color-mix(in srgb,var(--soft) 32%,transparent) transparent}
 body .readRail::-webkit-scrollbar{display:none}
 body .readPane::-webkit-scrollbar{width:3px}
@@ -225,9 +216,8 @@ body .readRail button:not(.busy){
 }
 body .readRail .tabInk{display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;gap:5px;white-space:nowrap;transform:translateX(calc((var(--tab) - var(--open))/2));transition:transform .15s}
 body .readRail svg{width:13px;height:13px}
-body .readRail button:not(.busy):is([aria-expanded=true],:focus-visible){transform:none;background:color-mix(in srgb,var(--tile) 72%,var(--soft));color:var(--bright);box-shadow:inset 2px 0 var(--soft)}
-body .readRail button:is([aria-expanded=true],:focus-visible) .tabInk{transform:none}
-body .readRail button:not(.busy).folding{opacity:var(--fold);pointer-events:none;transition:none}
+body .readRail button:not(.busy)[aria-expanded=true]{transform:none;background:color-mix(in srgb,var(--tile) 72%,var(--soft));color:var(--bright);box-shadow:inset 2px 0 var(--soft)}
+body .readRail button[aria-expanded=true] .tabInk{transform:none}
 body .readRail{pointer-events:none}
 body .readRail button:not([inert]){pointer-events:auto}
 @media(max-width:800px){body .readRail{--tab:19px;--length:80px;--open:31px}}
@@ -237,6 +227,34 @@ body .readRail button:not([inert]){pointer-events:auto}
 .stowed{opacity:0!important;pointer-events:none}
 
 @media(max-height:570px){body .readRail{--length:72px}body .readRail .tabInk svg{display:none}}
+
+body{--pageW:min(428px,calc(100vw - 42px));--pageTime:165ms cubic-bezier(.2,.8,.24,1)}
+body nav{z-index:85}
+body .readRail{transition:transform var(--pageTime)}
+body .readRail.pulled{transform:translateX(calc(1px - var(--pageW)));z-index:97}
+body .readRail button:not(.busy)[aria-expanded=true]{background:var(--paper);box-shadow:inset 2px 0 var(--soft)}
+body .readRail button:focus-visible{box-shadow:inset 3px 0 var(--blue)!important}
+body .readPane:not(.tip){width:var(--pageW);right:0;min-height:min(var(--pageMin,0px),calc(100dvh - var(--readerTop) - 6px));max-height:calc(100dvh - var(--readerTop) - 6px);border-right:0;border-radius:12px 0 0 12px;animation:pullPage var(--pageTime)}
+@keyframes pullPage{from{transform:translateX(100%)}to{transform:none}}
+body .readPane button:not(.busy){min-height:32px;padding:5px 12px;font-size:13px;line-height:1.35;display:inline-flex;align-items:center;justify-content:center;flex:none;margin:0}
+body .readPane button[data-close]:not(.busy){width:32px;height:32px;padding:0}
+body .readPane .readHead{gap:9px}
+body .readPane .readHead strong{min-width:0;overflow-wrap:anywhere}
+body .readPane .vizFrame p:empty{display:none}
+body .readPane .lessonViz .vizFrame p,body .flightLayer .lessonViz .vizFrame p{min-height:0;background:var(--tile);color:var(--ink);font:400 15px/1.5 var(--sans);text-align:left;padding:12px 14px;margin:0}
+body .readPane .lessonViz figcaption{font-size:16px;line-height:1.35}
+body .readPane .vizTabs{gap:9px}
+body .readPane .vizTabs button:not(.busy){flex:0 1 auto}
+body .readPane .conceptWord sub,body .doc .conceptWord sub{color:inherit}
+body .flightLayer .lessonViz .vizFrame svg{margin:auto}
+body .readPane .readHead{top:-11px}
+body .readPane.tip .readHead{top:-12px}
+body .readPane figure svg{display:block;width:100%;height:auto}
+body .flightLayer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:84}
+body .flightLayer figure{background:var(--tile);border-radius:14px;overflow:hidden}
+body .flightLayer svg{max-width:100%;height:auto;display:block;margin:auto}
+@media(prefers-reduced-motion:reduce){body .readRail{transition:none}body .readPane:not(.tip){animation:none}}
+@media print{body .flightLayer{display:none}}
 body .taskMap{margin:1rem 0;padding:10px;border-radius:12px;background:#f4f8fc;color:#17314a;break-inside:avoid}
 body .taskMap svg{display:block;width:100%;height:auto;max-width:535px;margin:auto}
 body .taskMap figcaption{text-align:center;color:#29425a;font-size:.88rem}
@@ -892,7 +910,7 @@ document.addEventListener('click',event=>{
 
 function mountReader(root,id,signal){
  if(!root)return
- const dictionary=[["v","Pointer|pointers","Address","A value that identifies a memory location or is null.","If p points to x, writing through *p changes x."],["a","Index|indices","Position","An integer identifying a slot in a sequence.","An array of length n in C has valid indices 0 through n − 1."],["q","Recursion|recursive call","Call stack","A function solves a smaller instance using another call to itself.","Each call keeps its own local state until it returns."],["r","Comparison|comparisons","Decision","Check the relation between values to decide the next operation.","Comparing each distinct pair once takes n(n−1)/2 checks."],["g","Visited","Graph traversal","A mark recording that a vertex has already been discovered.","Marking it when enqueued prevents duplicate BFS work."],["a","Vertex|vertices","Graph","One location or entity connected by edges.","A city can be a vertex and a road an edge."],["v","Edge|edges","Connection","A link between two vertices, possibly directed or weighted.","In a directed graph A → B does not guarantee B → A."],["q","Heap|binary heap","Priority queue","A complete binary tree with an ordering rule between parents and children.","In a max heap the root has the largest key."],["r","Collision|collisions","Hash table","Two keys have the same initial slot.","10 and 17 both leave remainder 3 when divided by 7."],["g","Queue|queues","FIFO","In a first-in first-out queue the earliest waiting item leaves first.","Enqueue 4 then 9. A dequeue returns 4."],["q","Stack|stacks","LIFO","The last item pushed is the first popped.","Push 4 then 9. A pop returns 9."],["v","Array|arrays","Indexed storage","An ordered sequence of slots addressed by index.","For [4,9], slot 0 holds 4."]]
+ const dictionary=[["v","Pointer|pointers","Address","A value that identifies a memory location or is null.","If p points to x, writing through *p changes x."],["a","Index|indices","Position","An integer identifying a slot in a sequence.","An array of length n in C has valid indices 0 through n − 1."],["q","Recursion|recursive call","Call stack","A function solves a smaller instance using another call to itself.","Each call keeps its own local state until it returns."],["r","Comparison|comparisons","Decision","Check the relation between values to decide the next operation.","Comparing each distinct pair once takes n(n−1)/2 checks."],["g","Visited","Graph traversal","A mark recording that a vertex has already been discovered.","Marking it when enqueued prevents duplicate BFS work."],["a","Vertex|vertices","Graph","One location or entity connected by edges.","A city can be a vertex and a road an edge."],["v","Edge|edges","Connection","A link between two vertices, possibly directed or weighted.","In a directed graph A → B does not guarantee B → A."],["q","Heap|binary heap","Priority queue","A complete binary tree with an ordering rule between parents and children.","In a max heap the root has the largest key."],["r","Collision|collisions","Hash table","Two keys have the same initial slot.","10 and 17 both leave remainder 3 when divided by 7."],["g","Queue|queues","FIFO","In a first-in first-out queue the earliest waiting item leaves first.","Enqueue 4 then 9. A dequeue returns 4."],["q","Stack|stacks","LIFO","The last item pushed is the first popped.","Push 4 then 9. A pop returns 9."],["v","Array|arrays","Indexed storage","An ordered sequence of slots addressed by index.","For [4,9], slot 0 holds 4."],["g","Binary search tree|search tree|BST","ordered tree","Smaller keys lie in the left subtree and larger keys in the right for distinct keys.","To find the next larger key when a right subtree exists, follow its leftmost path."],["r","Successor","next key","The smallest key greater than the current key in a search tree.","In the sorted list 3, 8, 9, 10 the successor of 8 is 9."],["q","Dynamic programming","stored subproblems","Save results of smaller overlapping problems so each can be reused.","A coin table builds the answer for amount 6 from smaller amounts."],["a","BFS|breadth-first search","graph traversal","Use a queue to explore vertices in layers of increasing edge count.","A neighbor of the start is at distance one in an unweighted graph."],["v","DFS|depth-first search","graph traversal","Follow a path until you must backtrack, using recursion or a stack.","After reaching a leaf, return to its parent to look for other branches."]]
  const byName=new Map(), units=new Map()
  const aliases=['V','A','Ω','S','C','W','J','F','H']
  dictionary.forEach(([tone,names],i)=>{
@@ -905,34 +923,57 @@ function mountReader(root,id,signal){
   }
  })
  const pilot=id==='C6',on=(o,n,f)=>o.addEventListener(n,f,{signal}),el=(tag,cls)=>Object.assign(document.createElement(tag),{className:cls})
- const terms=[...byName.keys()].filter(k=>k.length>2).sort((a,b)=>b.length-a.length)
- const regex=new RegExp('(?<![\\p{L}\\d_])(?:'+terms.join('|')+'|'+(pilot?'x|y|Iₛ|R|':'')+'[µkmnM]?[VAΩSCWFHJ])(?![\\p{L}\\d_])','giu')
+ if(id==='C8'){
+ for(const [alias,key] of [['i_+','current'],['i_−','current'],['inputs','input potentials'],['output','output voltage'],['input pins','input potentials'],['positive pin','non-inverting input'],['negative pin','inverting input']])byName.set(alias,byName.get(key))
+ }
+ const terms=[...byName.keys()].filter(k=>k.length>2||k==="vₒ"||k==="v₊"||k==="v₋").sort((a,b)=>b.length-a.length)
+ const regex=new RegExp('(?<![\\p{L}\\d_])(?:'+terms.map(x=>x.replaceAll('+','\\+')).join('|')+'|'+(pilot?'x|y|Iₛ|R|':'')+'[µkmnM]?[VAΩSCWFHJ])(?![\\p{L}\\d_])','giu')
  const seen=new Set()
+ function term(k,word){
+ seen.add(k)
+ const s=el('span','conceptWord')
+ s.style.setProperty('--tone','var(--c'+dictionary[k][0]+')')
+ s.dataset.def=k;s.textContent=word
+ if(/^[vi]_[+−-]$/.test(word)){s.textContent=word[0];const sub=el('sub','');sub.textContent=word.slice(2);s.append(sub)}
+ s.tabIndex=0;s.setAttribute('role','button')
+ s.setAttribute('aria-label',word+' · '+dictionary[k][1].split('|')[0]+' definition')
+ return s
+ }
  const paint=()=>{
+ if(id==='C8'){
+ for(const sub of root.querySelectorAll('sub')){
+ const prev=sub.previousSibling
+ if(prev?.nodeType!==3||!/[vRi]$/i.test(prev.data)||sub.closest('pre,code,svg,button'))continue
+ const key=prev.data.slice(-1).toLowerCase()+sub.textContent.toLowerCase()
+ const group=({vo:'output voltage',vout:'output voltage',vin:'input potentials',rf:'feedback resistor',rin:'resistance',rg:'resistance'})[key]
+ if(!group)continue
+ const k=byName.get(group)
+ const tag=term(k,prev.data.slice(-1));tag.setAttribute('aria-label',key+' · '+group+' definition')
+ prev.data=prev.data.slice(0,-1)
+ sub.before(tag);tag.append(sub)
+ }
+ }
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
  let nodes=[],n
  while(n=walker.nextNode()){
  let p=n.parentElement
  if(p.closest('button,svg,textarea,pre,code,a,output,label,summary,.conceptWord,.scratch,.walk,.controlSet,.codeRoom,.plot87,.nodeGuess,.studyFlags,.motionLabel'))continue
- if(p.closest('p,.eq,.eq87,li,td,.tryNumber h3'))nodes.push(n)
+ if(p.closest('p,.eq,.eq87,li,td,.tryNumber h3,.testTransfer h3,.step87 strong'))nodes.push(n)
  }
  for(let n of nodes){
- const value=n.data,frag=document.createDocumentFragment(),within=new Set()
+ const value=n.data,frag=document.createDocumentFragment()
  let start=0
  for(let m of value.matchAll(regex)){
  const word=m[0],pos=m.index
  let k
  if(units.has(word)&&(/[\d²³⁻)]\s*$/.test(value.slice(0,pos))||/\($/.test(value.slice(0,pos))&&value[pos+1]===')'))k=units.get(word)
  else if(pilot&&['x','y','Iₛ','R'].includes(word))k=byName.get(word==='Iₛ'?'current':word==='R'?'resistance':'voltage')
- else if(word.length>=3&&!/^(?:current|normal|charge) (?:index|element|state|value|version|case|step|force|operation|carriers)/i.test(value.slice(pos)))k=byName.get(word.toLowerCase())
+ else if(id==='C8'&&word==='A'&&(/^\s*\(/.test(value.slice(pos+1))||/where\s*$/i.test(value.slice(0,pos))))k=byName.get('open-loop gain')
+ else if(id==='C8'&&/^i_[+−-]$/.test(word))k=byName.get('current')
+ else if(word.length>=2&&!/^(?:current|normal|charge) (?:index|element|state|value|version|case|step|force|operation|carriers)/i.test(value.slice(pos)))k=byName.get(word.toLowerCase())
  else if(units.has(word)&&word.length>1)k=units.get(word)
  if(k==null)continue
- if(word.length>3&&within.has(k)&&!n.parentElement.closest('.eq,.eq87'))continue
- within.add(k);seen.add(k)
- const s=el('span','conceptWord')
- s.style.setProperty('--tone','var(--c'+dictionary[k][0]+')')
- s.dataset.def=k;s.textContent=word;s.tabIndex=0;s.setAttribute('role','button')
- s.setAttribute('aria-label',word+' · '+dictionary[k][1].split('|')[0]+' definition')
+ const s=term(k,word)
  frag.append(value.slice(start,pos),s);start=pos+word.length
  }
  if(start){frag.append(value.slice(start));n.replaceWith(frag)}
@@ -952,7 +993,7 @@ function mountReader(root,id,signal){
  const head=(s,pin)=>'<div class="readHead"><strong>'+s+'</strong>'+(pin?'<button type="button" data-pin>Pin</button>':'')+'<button type="button" aria-label="Close" data-close>✕</button></div>'
  let target,leave,timeout,pinned=false,owner,frame
  const closeTip=()=>{clearTimeout(timeout);tip.hidden=true;target=null}
- const close=()=>{clearTimeout(leave);pinned=false;panel.hidden=true;panel.replaceChildren();if(owner)owner.setAttribute('aria-expanded','false');owner=null;if(!signal.aborted)schedule()}
+ const close=()=>{clearTimeout(leave);pinned=false;rail.classList.remove('pulled');panel.hidden=true;panel.replaceChildren();if(owner)owner.setAttribute('aria-expanded','false');owner=null;if(!signal.aborted)schedule()}
  function showTip(span){
  closeTip();target=span
  const k=+span.dataset.def,[,names,unit,def,example]=dictionary[k]
@@ -975,7 +1016,7 @@ function mountReader(root,id,signal){
  if(b.inert)return;const fig=b.picture
  if(owner!==b){
  close();owner=b;b.setAttribute('aria-expanded','true')
- panel.hidden=false;panel.scrollTop=0
+ rail.classList.add('pulled');panel.style.setProperty('--pageMin',Math.max(0,b.offsetTop-rail.scrollTop+b.offsetHeight+8)+'px');panel.hidden=false;panel.scrollTop=0
  if(b===book){
  const order=dictionary.map((_,k)=>k).sort((a,b)=>Number(seen.has(b))-Number(seen.has(a))||title(a).localeCompare(title(b)))
  panel.innerHTML=head('Quick reference',true)+'<button type="button" data-color>Concept colors</button><p>Hover over a marked term or tap it for a reminder. Terms in this lesson appear first.</p>'+order.map(k=>'<div class="readDef" style="--tone:'+tone(k)+'"><b>'+title(k)+' · '+dictionary[k][2]+'</b><p>'+dictionary[k][3]+'</p><details><summary>Example</summary>'+dictionary[k][4]+'</details></div>').join('')
@@ -992,13 +1033,14 @@ function mountReader(root,id,signal){
  }
  pinned=lock;panel.querySelector('[data-pin]').textContent=lock?'Unpin':'Pin'
  }
- const unhover=()=>{if(!pinned)leave=setTimeout(close,200)}
+ const unhover=()=>{clearTimeout(leave);if(!pinned)leave=setTimeout(()=>{if(!pinned&&!panel.matches(':hover')&&!owner?.matches(':hover'))close()},185)}
  bindTab(book)
  function bindTab(b){
  on(b,'pointerenter',e=>{clearTimeout(leave);if(e.pointerType==='mouse'&&!pinned)openTab(b,false)})
  on(b,'pointerleave',unhover)
  on(b,'click',()=>owner===b&&pinned?close():openTab(b,true))
  }
+ on(rail,'scroll',()=>schedule())
  on(panel,'pointerenter',()=>clearTimeout(leave));on(panel,'pointerleave',unhover)
  on(panel,'click',e=>{
  if(e.target.closest('[data-close]'))close()
@@ -1068,65 +1110,58 @@ function mountReader(root,id,signal){
  return {f,bound,end,b}
  })
  const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
- let flight,lastTop
- function resetFlight(){
- if(!flight)return
- const f=flight.f
- f.classList.remove('docking')
- f.style.removeProperty('--flight');f.style.removeProperty('--fade')
- flight=null
+ let lastTop
+ const flights=new Map()
+ function stop(f){
+ const layer=flights.get(f)
+ if(layer){layer.remove();flights.delete(f)}
+ }
+ function fly(f,b,r,top){
+ if(reduceMotion.matches||r.bottom<=top||r.width===0)return
+ const dest=b.getBoundingClientRect()
+ const layer=el('div','flightLayer'),copy=f.cloneNode(true)
+ layer.inert=true
+ layer.setAttribute('aria-hidden','true')
+ layer.style.top=top+'px'
+ copy.classList.remove('stowed')
+ copy.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'))
+ copy.style.cssText='position:absolute;margin:0;box-sizing:border-box;transform-origin:0 0;left:'+r.left+'px;top:'+(r.top-top)+'px;width:'+r.width+'px;height:'+r.height+'px'
+ layer.append(copy);document.body.append(layer);flights.set(f,layer)
+ const scale=Math.min(1,21/r.width)
+ const dx=rail.getBoundingClientRect().right-21-r.left
+ const dy=dest.top+dest.height/2-r.top-r.height*scale/2
+ const effect=copy.animate([{transform:'none',opacity:1},{offset:.72,opacity:.86},{transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')',opacity:0}],{duration:225,easing:'cubic-bezier(.27,.65,.3,1)',fill:'forwards'})
+ effect.onfinish=()=>{if(flights.get(f)===layer)stop(f)}
  }
  function update(){
  frame=0
  const top=Math.max(0,document.querySelector('nav').getBoundingClientRect().bottom)
  const railTop=Math.round(top+10)
  if(lastTop!==railTop){document.body.style.setProperty('--readerTop',railTop+'px');lastTop=railTop}
- const remaining=Math.max(0,document.documentElement.scrollHeight-innerHeight-scrollY)
- let moving
- for(let {f,bound,end,b} of pairs){
+ const arriving=[]
+ for(const pair of pairs){
+ const {f,bound,end,b}=pair
  const rect=f.getBoundingClientRect()
- const own=flight?.f===f?flight:null
- const y=rect.top-(own?.dy||0),h=rect.height/(own?.scale||1)
- const progress=h?(top-y)/h:0
  const expired=bound?bound.getBoundingClientRect().bottom<=top:end&&end.getBoundingClientRect().top<=top
- const nearEnd=progress>.5&&progress*h+remaining<.94*h
- const active=h>0&&!expired&&(progress>=.94||nearEnd)
- const travel=!expired&&!nearEnd&&progress>.5&&progress<.94&&!reduceMotion.matches&&!f.querySelector(':focus-visible')
- f.classList.toggle("stowed",active&&!nearEnd&&progress<1.02&&!reduceMotion.matches)
+ const active=rect.height>0&&!expired&&rect.top+rect.height/2<=top
  const keep=owner===b&&pinned
  if(!active&&!keep&&owner===b)close()
- const hide=!(active||travel||keep)
- if(b.hidden!==hide)b.hidden=hide
- if(b.inert!==!(active||keep))b.inert=!(active||keep)
- if(travel){
- moving={f,b,y,h,x:rect.left-(own?.dx||0),w:rect.width/(own?.scale||1),progress}
- }else b.classList.remove('folding')
+ if(b.hidden===(active||keep))b.hidden=!(active||keep)
+ if(b.inert!==b.hidden)b.inert=b.hidden
+ const stow=active&&rect.bottom>top&&!f.matches(':focus-within')
+ if(stow&&pair.active===false&&!keep)arriving.push([f,b,rect])
+ if(!active)stop(f)
+ f.classList.toggle('stowed',stow)
+ pair.active=active
  }
- if(flight?.f!==moving?.f)resetFlight()
- if(!moving)return
- const {f,b,x,y,w,h,progress}=moving
- const p=(progress-.5)/.44
- const ease=p*p*(3-2*p)
- const tab=b.getBoundingClientRect()
- const endX=document.documentElement.clientWidth-parseFloat(getComputedStyle(rail).getPropertyValue('--tab'))/2,endY=tab.top+tab.height/2
- const scale=1-ease*(1-b.offsetWidth/w)
- const dx=(endX-x-w/2)*ease+(1-scale)*w/2
- const settle=Math.min(1,Math.max(0,(p-.45)/.55))
- const bottom=y+h-h*.22*ease
- const dy=(bottom-h*scale-y)*(1-settle)+(endY-y-h*scale/2)*settle
- const fold=Math.min(1,Math.max(0,(p-.62)/.36))
- flight={f,dx,dy,scale}
- f.classList.add('docking')
- f.style.setProperty('--flight','translate3d('+dx+'px,'+dy+'px,0) scale('+scale+')')
- f.style.setProperty('--fade',String(1-fold))
- b.classList.add('folding')
- b.style.setProperty('--fold',String(fold))
+ for(const args of arriving)fly(...args,top)
+ if(owner)panel.style.setProperty('--pageMin',Math.max(0,owner.getBoundingClientRect().bottom-railTop+8)+'px')
  }
  const schedule=()=>{if(!frame)frame=setTimeout(update,24)}
- on(window,'scroll',()=>{closeTip();clearTimeout(frame);update()});on(window,'resize',schedule);on(root,'click',schedule)
+ on(window,'scroll',()=>{closeTip();clearTimeout(frame);update()});on(window,'resize',schedule);on(root,'click',schedule);on(root,'focusout',schedule)
  on(reduceMotion,'change',schedule)
  const watch=new ResizeObserver(schedule);watch.observe(root)
- signal.addEventListener('abort',()=>{watch.disconnect();clearTimeout(frame);resetFlight();closeTip();close();rail.remove();panel.remove();tip.remove()},{once:true})
+ signal.addEventListener('abort',()=>{watch.disconnect();clearTimeout(frame);flights.forEach(layer=>layer.remove());flights.clear();closeTip();close();rail.remove();panel.remove();tip.remove()},{once:true})
  if(pilot){
  const input=root.querySelector('.plot87 input'),samples=JSON.parse(input.dataset.samples)
  const refresh=()=>{
@@ -1214,7 +1249,7 @@ const one=(s,root=document)=>root.querySelector(s),many=(s,root=document)=>[...r
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),hub=!!one('#list')
 function make(tag,cls='',content=''){const e=document.createElement(tag);e.className=cls;e.innerHTML=content;return e}
 function button(txt,cls='m-btn'){const b=make('button',cls,txt);b.type='button';return b}
-const magneticTargets='button,[role="button"],#resume,nav a,footer a,article .row a'
+const magneticTargets='button:not(.readRail button),[role="button"]:not(.conceptWord),#resume,nav a,footer a,article .row a'
 const fields=new Map()
 let controls=[],pending=0,previousFrame=0,pointer=null,dirty=true,positions=[]
 function magnet(b){
@@ -1250,13 +1285,14 @@ function tick(now){
  if(b.disabled||!b.isConnected||b.closest('[inert]'))continue
  const x=pointer.x-p.x,y=pointer.y-p.y
  const distance=Math.hypot(Math.max(0,Math.abs(x)-p.w),Math.max(0,Math.abs(y)-p.h))
- const radius=Math.min(54,p.h*1.6+10)
+ const compact=p.h<=18||p.w<=24
+ const radius=compact?16:Math.min(54,p.h*1.6+10)
  if(distance>=radius)continue
  const score=distance+.02*Math.hypot(x,y)
  if(score>=best)continue
  best=score;target=b
  const t=distance/radius,blend=1-t*t*(3-2*t)
- const capX=Math.min(19,p.w*.32),capY=Math.min(10,p.h*.44)
+ const capX=compact?Math.min(4,p.w*.17):Math.min(19,p.w*.32),capY=compact?2.5:Math.min(10,p.h*.44)
  dx=capX*Math.tanh(x*.48/capX)*blend
  dy=capY*Math.tanh(y*.5/capY)*blend
  }
@@ -1294,7 +1330,7 @@ document.addEventListener('pointermove',e=>{
 document.documentElement.addEventListener('pointerleave',reset)
 window.addEventListener('blur',reset)
 reduced.addEventListener('change',reset)
-for(const name of ['scroll','resize','transitionend','toggle','click','focusin']){
+for(const name of ['scroll','resize','transitionend','animationend','toggle','click','focusin']){
  window.addEventListener(name,()=>{dirty=true;if(name==='scroll'||name==='click')reset()},{capture:true,passive:true})
 }
 const observer=new MutationObserver(records=>{

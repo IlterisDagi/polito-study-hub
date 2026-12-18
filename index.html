@@ -360,7 +360,7 @@ const one=(s,root=document)=>root.querySelector(s),many=(s,root=document)=>[...r
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),hub=!!one('#list')
 function make(tag,cls='',content=''){const e=document.createElement(tag);e.className=cls;e.innerHTML=content;return e}
 function button(txt,cls='m-btn'){const b=make('button',cls,txt);b.type='button';return b}
-const magneticTargets='button,[role="button"],#resume,nav a,footer a,article .row a'
+const magneticTargets='button:not(.readRail button),[role="button"]:not(.conceptWord),#resume,nav a,footer a,article .row a'
 const fields=new Map()
 let controls=[],pending=0,previousFrame=0,pointer=null,dirty=true,positions=[]
 function magnet(b){
@@ -396,13 +396,14 @@ function tick(now){
  if(b.disabled||!b.isConnected||b.closest('[inert]'))continue
  const x=pointer.x-p.x,y=pointer.y-p.y
  const distance=Math.hypot(Math.max(0,Math.abs(x)-p.w),Math.max(0,Math.abs(y)-p.h))
- const radius=Math.min(54,p.h*1.6+10)
+ const compact=p.h<=18||p.w<=24
+ const radius=compact?16:Math.min(54,p.h*1.6+10)
  if(distance>=radius)continue
  const score=distance+.02*Math.hypot(x,y)
  if(score>=best)continue
  best=score;target=b
  const t=distance/radius,blend=1-t*t*(3-2*t)
- const capX=Math.min(19,p.w*.32),capY=Math.min(10,p.h*.44)
+ const capX=compact?Math.min(4,p.w*.17):Math.min(19,p.w*.32),capY=compact?2.5:Math.min(10,p.h*.44)
  dx=capX*Math.tanh(x*.48/capX)*blend
  dy=capY*Math.tanh(y*.5/capY)*blend
  }
@@ -440,7 +441,7 @@ document.addEventListener('pointermove',e=>{
 document.documentElement.addEventListener('pointerleave',reset)
 window.addEventListener('blur',reset)
 reduced.addEventListener('change',reset)
-for(const name of ['scroll','resize','transitionend','toggle','click','focusin']){
+for(const name of ['scroll','resize','transitionend','animationend','toggle','click','focusin']){
  window.addEventListener(name,()=>{dirty=true;if(name==='scroll'||name==='click')reset()},{capture:true,passive:true})
 }
 const observer=new MutationObserver(records=>{
