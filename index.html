@@ -17,7 +17,8 @@ body .findM.expanded svg{transform:translateX(-1px) rotate(0deg)}
 body .findM.expanded:before{content:'';position:absolute;inset:auto 18px 1px;height:2px;pointer-events:none;background:var(--m-ac);transform-origin:left;animation:unrollM .5s ease both}
 @keyframes unrollM{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .m-btn:focus-visible,.rail button:focus-visible{outline:2px solid var(--m-ac);outline-offset:3px}
-body input[type=checkbox].squash{appearance:none;display:inline-block;width:38px;height:22px;border:0;padding:3px;margin:0 4px;vertical-align:middle;border-radius:20px;background:#62748b;cursor:pointer;transition:background .26s}
+body input[type=checkbox].squash{appearance:none;display:inline-block;flex:0 0 38px;min-width:38px;max-width:38px;width:38px;height:22px;border:0;padding:3px;margin:0;vertical-align:middle;border-radius:20px;background:#62748b;cursor:pointer;transition:background .26s}
+.lab label:has(input[type=checkbox]),footer label:has(input[type=checkbox]){display:flex;align-items:center;gap:10px;flex-wrap:nowrap;line-height:1.45;padding:5px 0;cursor:pointer}
 .squash:before{content:'';display:block;background:white;width:16px;height:16px;box-shadow:0 1px 3px #0004;border-radius:20px;transition:transform .39s var(--spring)}
 body input.squash:checked{background:#119772}
 .squash:checked:before{transform:translateX(16px)}
@@ -77,9 +78,120 @@ body .loveM{padding:5px 11px 5px 8px;font-size:14px;vertical-align:middle;margin
 @media(prefers-reduced-motion:reduce){.findM:before{display:none}}
 @media print{.handoff:before,.loveM,.tiltM,.rail,.findM,.moreM{display:none!important}}
 
+/* Shared screen styles. Leave the geometry and semantic colors inside learning diagrams intact. */
+@media screen{
+body,body.light{--sans:Arial,Helvetica,sans-serif;--radius:16px;--posterink:#100d12;--posterbg:radial-gradient(ellipse at 68% 48%,#ff577b 0%,#ff426a 46%,#f5335c 95%);font:400 17px/1.7 var(--sans)}
+body{--paper:#12141d;--tile:#1e212f;--edge:#3b4051;--ink:#d5dbe7;--bright:#fafbff;--soft:#b1bbcf;--pink:#ff89a7;--lemon:#f4ff90;--green:var(--lemon);--blue:#ff99b1;--m-ac:var(--lemon);--m-bg:var(--paper);--m-fg:var(--bright);--m-tile:var(--tile);--m-edge:var(--edge);background:var(--paper);color:var(--ink)}
+body.light{--pink:#a60c43;--lemon:#585800;--blue:#9c1547;--green:#575800;--soft:#4d5b70;--tile:#f0f1f6;--edge:#c1c6d3}
+body h1,body h2,body h3,body .guide87 h3,body .card h3{font-family:var(--sans);font-weight:700;color:var(--bright);text-wrap:balance;line-height:1.18}
+body h1{font-size:clamp(34px,4.4vw,50px);letter-spacing:-.05em}
+body h2{font-size:clamp(24px,2.4vw,29px);letter-spacing:-.035em}
+body h3,body .card h3,body .guide87 h3{font-size:21px;letter-spacing:-.025em}
+body :is(.lab,.guide87,.concept,.walk,.tryNumber,.codeRoom,.startHere,details) p,body p.startHere{font:400 17px/1.7 var(--sans)}
+body :is(.eq,.guide87 .eq87,.fivebox output){font-family:var(--sans);font-variant-numeric:tabular-nums}
+body :is(pre,code,textarea){font-family:Consolas,ui-monospace,monospace}
+body :is(.walk,.lab,.card,.guide87 .plot87,.guide87 .deck87,.concept,details,.codeRoom,.tryNumber,.fivebox,article,figure,pre){border-radius:var(--radius)}
+body :is(.walk,.lab,.card,.guide87 .plot87,.guide87 .deck87,.concept,details,.codeRoom,.tryNumber,.fivebox,article){border:1px solid var(--edge);background-color:var(--tile)}
+body :is(.walk,.lab,.guide87 .plot87,.guide87 .deck87,.concept,details,.codeRoom,.tryNumber,.fivebox){padding:clamp(15px,2vw,24px)}
+body .doc :is(details,section,div) details{padding:12px 0;border:0;border-top:1px solid var(--edge);border-radius:0;background:transparent}
+body summary{font:700 16px/1.5 var(--sans);color:var(--pink)}
+body .doc header small,body .walk small,body .concept small,body .tryNumber small,body .codeRoom small{font:700 13px/1.45 var(--sans);letter-spacing:.065em;text-transform:uppercase;color:var(--pink)}
+body .courseNote{font:400 14px/1.5 var(--sans);color:var(--soft);background:none;border:0;border-radius:0;margin:0 auto;padding:12px 5% 0}
+body .coursePage{padding-top:30px}
+body .doc header{margin-bottom:20px;display:flow-root}
+body .doc header h1{margin:12px 0 16px}
+body .doc header p{font:400 20px/1.52 var(--sans);letter-spacing:-.015em;margin-bottom:20px}
+body .doc header .openModel,body .doc header .loveM{vertical-align:middle;margin:0 6px 6px 0}
+body .doc header .loveM svg{width:21px;height:21px}
+body .doc header .loveM[aria-pressed=true] svg{color:#15151b}
+body .doc header .loveM[aria-pressed=true] .waveM path:first-child{fill:#fe345f}
+body .doc header .loveM[aria-pressed=true]{background:#f4ff90;color:#12141d}
+body .poster{position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;background:var(--posterbg);border-radius:20px;min-height:clamp(245px,26vw,310px);margin:24px 0;padding:clamp(24px,4vw,50px);color:var(--posterink)}
+body .posterCopy{max-width:58%}
+body .posterCopy h1{color:inherit;font:700 clamp(38px,4.6vw,63px)/1.01 var(--sans);letter-spacing:-.063em;margin:10px 0 16px;overflow-wrap:anywhere}
+body .posterCopy p{font:500 17px/1.45 var(--sans);letter-spacing:-.015em;color:inherit;margin:0;max-width:46ch}
+body .posterCopy small{color:inherit;font:700 13px/1.45 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+body .fold{position:absolute;display:block;right:0;top:0;width:42%;max-width:none;height:100%;font:400 72px Impact,Haettenschweiler,'Arial Black',sans-serif;letter-spacing:-1.6px;pointer-events:none;z-index:-1}
+body .fold text{stroke:currentColor;stroke-width:0}
+body .foldStamp{isolation:isolate;overflow:hidden;position:relative;background:var(--posterbg);width:clamp(106px,14vw,146px);aspect-ratio:1.08;float:right;margin:0 0 12px 22px;border-radius:var(--radius)}
+body .foldStamp .fold{width:100%}
+body .landing{max-width:1160px}
+body .landing header{padding:20px 0;border-color:var(--edge)}
+body .landing header b{font:700 14px/1.5 var(--sans);letter-spacing:.055em;color:var(--bright);display:flex;align-items:center;gap:12px}
+.brandMark{display:inline-block;width:25px;height:25px;background:linear-gradient(140deg,#f4ff90 44%,#ff486a 45%);clip-path:polygon(47% 0,100% 0,100% 40%,76% 40%,76% 69%,51% 69%,51% 100%,0 100%,0 61%,24% 61%,24% 31%,47% 31%)}
+body .landing article{--tone:var(--pink)!important;padding:22px}
+body .landing article:hover{border-color:var(--pink)}
+body .landing article svg{color:var(--lemon)}
+body .landing article p,body .landing small,body .landing footer{color:var(--soft);font-family:var(--sans)}
+body .landing article p{font-size:16px;line-height:1.55}
+body .landing progress::-webkit-progress-value{background:var(--lemon)}
+body .landing progress::-moz-progress-bar{background:var(--lemon)}
+body .landing section{margin:22px 0 16px}
+body :is(nav,.landing) .findM #search{background:var(--tile);color:var(--bright);border:1px solid var(--edge);font:400 16px/1.4 var(--sans);height:44px}
+body nav>div{gap:10px}
+body nav a,body nav a:first-child,body .landing #resume,body .landing article .row a,body .doc footer a{font:700 14px/1.4 var(--sans);color:var(--lemon)!important}
+body .doc footer a,body .landing #resume,body .landing article .row a,body button:not(.busy),body button.m-btn:not(.busy),body .doc .pathway button:not(.busy),body .doc button:not(.busy),body .rail button:not(.busy){
+ font:700 14px/1.4 var(--sans);letter-spacing:0;border-radius:999px;min-height:40px;padding:9px 16px;box-sizing:border-box;box-shadow:none;background:var(--tile);color:var(--bright);border:1px solid color-mix(in srgb,var(--soft) 55%,var(--tile));text-decoration:none;cursor:pointer;white-space:normal
+}
+body button.busy{font:700 14px/1.4 var(--sans);border-radius:999px;min-height:40px;padding:9px 16px}
+body .doc .pathway button:not(.busy){margin:6px 0;text-align:left}
+body .moreMenu button:not(.busy){margin:3px 0}
+body .doc :is(.openModel,.tryNumber button,.codeRoom button:first-of-type,button[aria-pressed=true]):not(.busy),body .doc footer a:last-child,body .landing #resume,body .moreM.opened>.m-btn:not(.busy){background:var(--lemon);border-color:var(--lemon);color:var(--paper)!important}
+body .doc button:not(.busy):hover,body button:not(.busy):hover,body .doc .pathway button:hover,body .doc footer a:hover{border-color:var(--pink)}
+body button:disabled{opacity:.5;cursor:default}
+body .rail button:not(.busy){background:transparent;border-color:transparent;padding:8px 14px}
+body .rail button[aria-pressed=true]:not(.busy){color:var(--paper)}
+body .rail button:not(.busy):hover{border-color:transparent}
+body :is(button,input,summary,a,textarea,select):focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+body .lab input[type=range]{min-width:80px;flex:1}
+body .lab label:has(input[type=checkbox]){min-height:38px}
+body .lab input[type=checkbox]{flex:0 0 38px}
+body :is(.plot87,figure,.lab .drawing,.scene){--green:#73e4c4;--blue:#69c7ff}
+body.light :is(.plot87,figure,.lab .drawing,.scene){--green:#006553;--blue:#08619c}
+body .doc header .loveM[aria-pressed=true]:not(.busy){background:var(--lemon);color:var(--paper)!important}
+body.light .doc header .loveM[aria-pressed=true] svg{color:white}
+body .doc .plot87 button:not(.busy){color:var(--bright)}
+body .doc .plot87 button[aria-pressed=true]:not(.busy){color:var(--paper)}
+body nav .findM:not(.expanded){width:205px}
+body .landing .findM:not(.expanded){width:min(100%,385px)}
+body .landing .findM input::placeholder,body nav .findM input::placeholder{color:var(--soft);opacity:1}
+body .landing .posterCopy h1{letter-spacing:-.05em}
+body .doc .lab :is(label,output){overflow-wrap:anywhere}
+@media(max-width:740px){body nav .findM:not(.expanded){width:100%}}
+body .lab output{font:700 16px/1.65 var(--sans);font-variant-numeric:tabular-nums}
+body input.squash:checked{background:#d21852}
+body .studyFlags,body .doc footer label{font:400 15px/1.5 var(--sans)}
+@media(max-width:760px){
+body .poster{min-height:210px;padding:24px 20px}
+body .posterCopy{max-width:64%}
+body .posterCopy h1{font-size:clamp(28px,5.6vw,40px)}
+body .posterCopy p{font-size:15px}
+body .poster .fold{width:35%}
+body .foldStamp{width:86px;margin:0 0 10px 15px}
+body nav>div{gap:8px}
+body nav button.m-btn:not(.busy),body nav button:not(.busy),body .rail button:not(.busy){padding:7px 11px;min-height:38px}
+body nav .findM{height:44px}
+body .doc header p{font-size:18px}
+}
+@media(max-width:540px){
+body .poster{display:block;padding:22px 20px 115px}
+body .posterCopy{max-width:none}
+body .posterCopy h1{font-size:34px}
+body .poster .fold{inset:auto 0 0;width:100%;height:100px}
+body .landing header{padding:14px 0;gap:6px}
+body .landing header small{font-size:13px}
+body .doc header h1{clear:both;font-size:33px;padding-top:6px}
+body .foldStamp{width:72px;aspect-ratio:1.35;margin-bottom:6px}
+body .doc header small{display:block;padding-top:6px}
+body .rail button:not(.busy){padding:7px 10px}
+body .doc button:not(.busy),body .doc button.busy{padding:9px 13px}
+}
+}
+@media print{.foldStamp,.fold,.brandMark{display:none!important}}
+
 </style>
-<main><header><b>◈ &nbsp; STUDY HUB</b><small id="total"></small></header>
-<h1>PoliTo Study Hub</h1><p>Independent student project · Used ChatGPT for explanations, examples and interactive exercises.</p>
+<main class="landing"><header><b><i class="brandMark" aria-hidden="true"></i> STUDY HUB</b><small id="total"></small></header>
+<div class="poster"><svg class="fold" viewBox="0 0 442 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><text x="0" y="60" transform="matrix(1 .47 0 1 217 -111)" textLength="222" lengthAdjust="spacingAndGlyphs" fill="#f6ff87">POLITO</text><text x="0" y="60" transform="matrix(1 .47 -0.9344262295081968 0.47540983606557374 217 -50)" textLength="222" lengthAdjust="spacingAndGlyphs" fill="#f6ff87">STUDY</text><text x="0" y="60" transform="matrix(1 .47 0 1 160 -21)" textLength="222" lengthAdjust="spacingAndGlyphs" fill="#101015">HUB</text><text x="0" y="60" transform="matrix(1 .47 -0.9344262295081968 0.47540983606557374 160 40)" textLength="222" lengthAdjust="spacingAndGlyphs" fill="#101015">POLITO</text><text x="0" y="60" transform="matrix(1 .47 0 1 103 69)" textLength="222" lengthAdjust="spacingAndGlyphs" fill="#f6ff87">STUDY</text><text x="0" y="60" transform="matrix(1 .47 -0.9344262295081968 0.47540983606557374 103 130)" textLength="222" lengthAdjust="spacingAndGlyphs" fill="#f6ff87">HUB</text><text x="0" y="60" transform="matrix(1 .47 0 1 46 159)" textLength="222" lengthAdjust="spacingAndGlyphs" fill="#101015">POLITO</text><text x="0" y="60" transform="matrix(1 .47 -0.9344262295081968 0.47540983606557374 46 220)" textLength="222" lengthAdjust="spacingAndGlyphs" fill="#101015">STUDY</text><text x="0" y="60" transform="matrix(1 .47 0 1 -11 249)" textLength="222" lengthAdjust="spacingAndGlyphs" fill="#f6ff87">HUB</text><text x="0" y="60" transform="matrix(1 .47 -0.9344262295081968 0.47540983606557374 -11 310)" textLength="222" lengthAdjust="spacingAndGlyphs" fill="#f6ff87">POLITO</text></svg><div class="posterCopy"><h1>PoliTo Study Hub</h1><p>Independent student project · Used ChatGPT for explanations, examples and interactive exercises.</p></div></div>
 <input type="search" aria-label="Search lessons" placeholder="Search 75 lessons by topic or course…" id="search">
 <div id="matches" aria-live="polite"></div><section><h2>All courses</h2><a id="resume"></a></section><div id="list"></div>
 <footer>Progress is stored in this browser on this device. No account required. This independent project is not affiliated with Politecnico di Torino.</footer></main>
