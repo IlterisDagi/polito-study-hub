@@ -165,6 +165,46 @@ body .doc .lessonViz .vizFrame p{font:400 16px/1.55 var(--sans,"Google Sans",Ari
 body .lessonViz [hidden]{display:none}
 @media(max-width:480px){body .doc .lessonViz{margin-inline:-5px}body .doc .lessonViz .vizTabs button{padding:7px 10px}}
 @media print{body .lessonViz .vizTabs{display:none}body .lessonViz .vizFrame[hidden]{display:block}body .doc .lessonViz{break-inside:auto}body .lessonViz .vizFrame{break-inside:avoid}body .lessonViz .vizFrame svg{max-width:400px}}
+body{--cv:#76deff;--ca:#ffdf71;--cr:#ffad70;--cg:#79e2ad;--cq:#c7acff;--cp:#ff9ecb;--cs:#bed0e6}
+body.light{--cv:#006383;--ca:#7b5500;--cr:#a43d00;--cg:#00613d;--cq:#6440a0;--cp:#a02560;--cs:#455969}
+body .conceptWord{color:var(--tone);font-weight:600;cursor:help;border-bottom:1px dotted color-mix(in srgb,currentColor 48%,transparent)}
+body .conceptWord:focus-visible,body [data-link]:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+body.noTones .conceptWord{color:inherit}
+body .doc .nodeFig,.readPane .nodeFig{background:var(--tile);border:1px solid var(--edge);color:var(--ink);padding:16px;margin:18px 0;border-radius:16px}
+body .nodeFig svg{display:block;width:100%;height:auto;max-width:530px;margin:auto}
+body .nodeFig figcaption{font-size:17px;font-weight:700;text-align:left;color:var(--bright)}
+body .nodeFig p{font-size:15px;line-height:1.55;text-align:left;margin:6px 0 0}
+body .nodeFig.highlight [data-wire]:not(.lit){opacity:.22}
+body .nodeFig .lit{filter:drop-shadow(0 0 3px var(--blue))}
+body .nodePart [data-link]{cursor:pointer;border-radius:5px}
+body .nodePart [data-link].lit{background:color-mix(in srgb,var(--blue) 22%,transparent);outline:1px solid var(--blue)}
+body .nodePart .eq{line-height:1.85;white-space:normal;text-wrap:balance}
+body .nodePart .tryNumber .nodeFig{background:var(--paper)}
+body .nodePart .nodeGuess p{color:var(--green)}
+body .readRail{position:fixed;top:var(--readerTop);right:0;display:grid;gap:7px;z-index:90;justify-items:end}
+body .readRail button,body .readPane button{font:600 14px/1.3 var(--sans,"Google Sans",Arial);min-height:38px;cursor:pointer;background:var(--tile);color:var(--bright);border:1px solid var(--edge);border-radius:24px;padding:8px 13px}
+body .readRail button{width:44px;height:44px;border-radius:13px 0 0 13px;border-right:none;padding:7px 5px;color:var(--cv);box-shadow:0 3px 14px #0002;transition:width .18s ease}
+body .readRail button:hover,body .readRail button[aria-expanded=true]{width:51px;background:var(--cv);color:var(--paper)}
+body .readRail button:first-child{color:var(--ca)}
+body .readRail button:first-child:is(:hover,[aria-expanded=true]){color:var(--paper);background:var(--ca)}
+body .readRail svg{width:23px;height:23px;vertical-align:middle}
+body .readPane{box-sizing:border-box;position:fixed;z-index:96;top:var(--readerTop);right:50px;width:min(410px,calc(100vw - 64px));max-height:calc(100dvh - var(--readerTop) - 16px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--edge);background:var(--paper);color:var(--ink);border-radius:18px;box-shadow:0 14px 54px #0004;padding:15px;font:400 16px/1.5 var(--sans,"Google Sans",Arial)}
+body .readPane[hidden],body .readRail [hidden]{display:none!important}
+body .readPane .readHead{display:flex;align-items:center;gap:6px;margin-bottom:10px;position:sticky;top:-15px;background:var(--paper);padding:8px 0;z-index:2}
+body .readHead strong{margin-right:auto;line-height:1.2;color:var(--bright)}
+body .readPane button:hover,body .readPane button[aria-pressed=true]{color:var(--paper);background:var(--green)}
+body .readPane figure{margin:0;padding:8px}
+body .readPane .lessonViz{padding:0;overflow:hidden;background:var(--tile)}
+body .readPane .vizFrame p{background:var(--tile);margin:0;padding:12px}
+body .readPane p{margin:8px 0 12px}
+body .readPane .readDef{border-top:1px solid var(--edge);padding:12px 0 4px}
+body .readPane .readDef b{color:var(--tone)}
+body .readPane.tip{z-index:110;width:min(332px,calc(100vw - 24px));right:auto;max-height:min(350px,60dvh);font-size:15px}
+body .readPane.tip .readHead strong{color:var(--tone)}
+body .readPane .readExample{background:var(--tile);border-radius:10px;padding:10px;font-size:15px}
+@media(max-width:800px){body .readRail button,body .readRail button:is(:hover,[aria-expanded=true]){width:31px;height:40px;padding:4px}body .readRail svg{width:18px}body .readPane:not(.tip){right:32px;width:calc(100vw - 40px);padding:10px}body:has(.readRail) main .doc{padding-right:17px}body .nodePart .nodeFig{padding:7px;margin-inline:-6px}body .nodePart .tryNumber .nodeFig{margin-inline:-12px}}
+@media print{body .readRail,body .readPane{display:none!important}body .nodePart{--cv:#075d78;--ca:#694600;--cr:#903600;--bright:#111;--ink:#111;--tile:#fff}body .conceptWord{color:inherit;border:0}body .nodeFig [data-wire]{opacity:1!important}}
+@media(prefers-reduced-motion:reduce){body .readRail button{transition:none}}
 body{--m-ac:var(--green,#78dfc4);--m-bg:var(--paper,#0d1521);--m-fg:var(--bright,#eaf1fa);--m-edge:var(--edge,#35485f);--m-tile:var(--tile,#162334);--spring:cubic-bezier(.19,.89,.28,1.18)}
 body .m-btn{font:inherit;line-height:1.35;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;background:var(--m-tile);border:1px solid var(--m-edge);color:var(--m-fg);border-radius:24px;padding:8px 13px}
 body .m-btn:hover{color:var(--m-ac);border-color:currentColor}
@@ -800,6 +840,209 @@ document.addEventListener('click',event=>{
  })
 })
 
+function mountReader(root,id,signal){
+ if(!root)return
+ const dictionary=[["v","Pointer|pointers","Address","A value that identifies a memory location or is null.","If p points to x, writing through *p changes x."],["a","Index|indices","Position","An integer identifying a slot in a sequence.","An array of length n in C has valid indices 0 through n − 1."],["q","Recursion|recursive call","Call stack","A function solves a smaller instance using another call to itself.","Each call keeps its own local state until it returns."],["r","Comparison|comparisons","Decision","Check the relation between values to decide the next operation.","Comparing each distinct pair once takes n(n−1)/2 checks."],["g","Visited","Graph traversal","A mark recording that a vertex has already been discovered.","Marking it when enqueued prevents duplicate BFS work."],["a","Vertex|vertices","Graph","One location or entity connected by edges.","A city can be a vertex and a road an edge."],["v","Edge|edges","Connection","A link between two vertices, possibly directed or weighted.","In a directed graph A → B does not guarantee B → A."],["q","Heap|binary heap","Priority queue","A complete binary tree with an ordering rule between parents and children.","In a max heap the root has the largest key."],["r","Collision|collisions","Hash table","Two keys have the same initial slot.","10 and 17 both leave remainder 3 when divided by 7."],["g","Queue|queues","FIFO","In a first-in first-out queue the earliest waiting item leaves first.","Enqueue 4 then 9. A dequeue returns 4."],["q","Stack|stacks","LIFO","The last item pushed is the first popped.","Push 4 then 9. A pop returns 9."],["v","Array|arrays","Indexed storage","An ordered sequence of slots addressed by index.","For [4,9], slot 0 holds 4."]]
+ const byName=new Map(), units=new Map()
+ const aliases=['V','A','Ω','S','C','W','J','F','H']
+ dictionary.forEach(([tone,names],i)=>{
+  for(let name of names.split('|'))byName.set(name.toLowerCase(),i)
+  const base=names.split('|')[0]
+  if('CP'.includes(id[0])){
+   const pos=['Voltage','Current','Resistance','Conductance','Charge','Power','Energy','Capacitance','Inductance'].indexOf(base)
+   if(pos>=0)units.set(aliases[pos],i)
+   for(let name of names.split('|'))if(/^[kµmnM]?[VAΩSCWFHJ]$/.test(name))units.set(name,i)
+  }
+ })
+ const pilot=id==='C6',on=(o,n,f)=>o.addEventListener(n,f,{signal}),el=(tag,cls)=>Object.assign(document.createElement(tag),{className:cls})
+ const terms=[...byName.keys()].filter(k=>k.length>2).sort((a,b)=>b.length-a.length)
+ const regex=new RegExp('(?<![\\p{L}\\d_])(?:'+terms.join('|')+'|'+(pilot?'x|y|Iₛ|R|':'')+'[µkmnM]?[VAΩSCWFHJ])(?![\\p{L}\\d_])','giu')
+ const seen=new Set()
+ const paint=()=>{
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
+ let nodes=[],n
+ while(n=walker.nextNode()){
+ let p=n.parentElement
+ if(p.closest('button,svg,textarea,pre,code,a,output,label,summary,.conceptWord,.scratch,.walk,.controlSet,.codeRoom,.plot87,.nodeGuess,.studyFlags,.motionLabel'))continue
+ if(p.closest('p,.eq,.eq87,li,td,.tryNumber h3'))nodes.push(n)
+ }
+ for(let n of nodes){
+ const value=n.data,frag=document.createDocumentFragment(),within=new Set()
+ let start=0
+ for(let m of value.matchAll(regex)){
+ const word=m[0],pos=m.index
+ let k
+ if(units.has(word)&&(/[\d²³⁻)]\s*$/.test(value.slice(0,pos))||/\($/.test(value.slice(0,pos))&&value[pos+1]===')'))k=units.get(word)
+ else if(pilot&&['x','y','Iₛ','R'].includes(word))k=byName.get(word==='Iₛ'?'current':word==='R'?'resistance':'voltage')
+ else if(word.length>=3&&!/^(?:current|normal|charge) (?:index|element|state|value|version|case|step|force|operation|carriers)/i.test(value.slice(pos)))k=byName.get(word.toLowerCase())
+ else if(units.has(word)&&word.length>1)k=units.get(word)
+ if(k==null)continue
+ if(word.length>3&&within.has(k)&&!n.parentElement.closest('.eq,.eq87'))continue
+ within.add(k);seen.add(k)
+ const s=el('span','conceptWord')
+ s.style.setProperty('--tone','var(--c'+dictionary[k][0]+')')
+ s.dataset.def=k;s.textContent=word;s.tabIndex=0;s.setAttribute('role','button')
+ s.setAttribute('aria-label',word+' · '+dictionary[k][1].split('|')[0]+' definition')
+ frag.append(value.slice(start,pos),s);start=pos+word.length
+ }
+ if(start){frag.append(value.slice(start));n.replaceWith(frag)}
+ }
+ }
+ paint()
+ const rail=el('div','readRail'),panel=el('div','readPane'),tip=el('div','readPane tip')
+ const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="'+d+'"/></svg>'
+ const btn=(name,symbol)=>'<button type="button" aria-label="'+name+'" aria-expanded="false">'+symbol+'</button>'
+ rail.innerHTML=btn('Quick reference',icon('M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21'))+btn('Show current figure',icon('M3 4H21V20H3ZM3 17L9 10L13 14L16 11L21 16M16 8h1'))
+ const [book,pic]=rail.children
+ pic.hidden=panel.hidden=tip.hidden=true
+ panel.setAttribute('role','region');tip.setAttribute('role','dialog');tip.setAttribute('aria-label','Definition')
+ document.body.append(rail,panel,tip)
+ document.body.classList.toggle('noTones',get('noTones')==='1')
+ const title=k=>dictionary[k][1].split('|')[0],tone=k=>'var(--c'+dictionary[k][0]+')'
+ const head=(s,pin)=>'<div class="readHead"><strong>'+s+'</strong>'+(pin?'<button type="button" data-pin>Pin</button>':'')+'<button type="button" aria-label="Close" data-close>✕</button></div>'
+ let target,hover,leave,delay,timeout,pinned=false,owner,fig,frame
+ const closeTip=()=>{clearTimeout(delay);clearTimeout(timeout);tip.hidden=true;target=null}
+ const close=()=>{clearTimeout(hover);clearTimeout(leave);pinned=false;panel.hidden=true;panel.replaceChildren();if(owner)owner.setAttribute('aria-expanded','false');owner=null}
+ function showTip(span){
+ closeTip();target=span
+ const k=+span.dataset.def,[,names,unit,def,example]=dictionary[k]
+ tip.style.setProperty('--tone',tone(k))
+ const symbol=span.textContent
+ const prefixes={m:'milli',µ:'micro',n:'nano',k:'kilo',M:'mega'}
+ const factors={m:'0.001',µ:'0.000001',n:'0.000000001',k:'1000',M:'1,000,000'}
+ const conversion=symbol.length===2&&units.has(symbol)&&prefixes[symbol[0]]?'<p><b>'+prefixes[symbol[0]]+' · 1 '+symbol+' = '+factors[symbol[0]]+' '+symbol[1]+'</b></p>':''
+ tip.innerHTML=head(title(k)+' · '+unit,false)+conversion+'<p>'+def+'</p><div class="readExample">'+example+'</div>'
+ tip.hidden=false;tip.scrollTop=0
+ const b=span.getBoundingClientRect(),h=tip.offsetHeight
+ tip.style.left=Math.max(10,Math.min(innerWidth-tip.offsetWidth-12,b.left-24))+'px'
+ tip.style.top=Math.max(7,Math.min(innerHeight-h-8,b.bottom+8+h<innerHeight?b.bottom+8:b.top-h-8))+'px'
+ }
+ const hideSoon=()=>{clearTimeout(delay);timeout=setTimeout(closeTip,260)}
+ on(tip,'pointerenter',()=>clearTimeout(timeout));on(tip,'pointerleave',hideSoon)
+ on(tip,'click',e=>{if(e.target.closest('[data-close]'))closeTip()})
+ function openTab(b,lock){
+ clearTimeout(leave);clearTimeout(hover);closeTip()
+ if(b===pic&&!fig)return
+ if(owner!==b){
+ close();owner=b;b.setAttribute('aria-expanded','true')
+ panel.hidden=false;panel.scrollTop=0
+ if(b===book){
+ const order=dictionary.map((_,k)=>k).sort((a,b)=>Number(seen.has(b))-Number(seen.has(a))||title(a).localeCompare(title(b)))
+ panel.innerHTML=head('Quick reference',true)+'<button type="button" data-color>Concept colors</button><p>Hover over a marked term or tap it for a reminder. Terms in this lesson appear first.</p>'+order.map(k=>'<div class="readDef" style="--tone:'+tone(k)+'"><b>'+title(k)+' · '+dictionary[k][2]+'</b><p>'+dictionary[k][3]+'</p><details><summary>Example</summary>'+dictionary[k][4]+'</details></div>').join('')
+ panel.querySelector('[data-color]').setAttribute('aria-pressed',String(!document.body.classList.contains('noTones')))
+ }else{
+ panel.innerHTML=head('Figure',true)
+ const copy=fig.cloneNode(true)
+ copy.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'))
+ copy.querySelectorAll('.conceptWord').forEach(x=>x.replaceWith(x.textContent))
+ copy.querySelectorAll('.vizTabs button').forEach((x,i)=>x.onclick=()=>fig.querySelectorAll('.vizTabs button')[i].click())
+ if(copy.querySelector('[data-read]'))copy.querySelector('p').textContent='Change R with the slider in the lesson.'
+ panel.append(copy)
+ }
+ }
+ pinned=lock;panel.querySelector('[data-pin]').textContent=lock?'Unpin':'Pin'
+ }
+ const unhover=()=>{clearTimeout(hover);if(!pinned)leave=setTimeout(close,340)}
+ for(const b of [book,pic]){
+ on(b,'pointerenter',e=>{clearTimeout(leave);if(e.pointerType==='mouse'&&!pinned)hover=setTimeout(()=>openTab(b,false),210)})
+ on(b,'pointerleave',unhover)
+ on(b,'click',()=>owner===b&&pinned?close():openTab(b,true))
+ }
+ on(panel,'pointerenter',()=>clearTimeout(leave));on(panel,'pointerleave',unhover)
+ on(panel,'click',e=>{
+ if(e.target.closest('[data-close]'))close()
+ if(e.target.closest('[data-pin]'))openTab(owner,!pinned)
+ const b=e.target.closest('[data-color]')
+ if(b){const off=document.body.classList.toggle('noTones');save('noTones',off?'1':'0');b.setAttribute('aria-pressed',String(!off))}
+ })
+ function mark(link){
+ for(let f of [root,panel])f.querySelectorAll('.nodeFig.highlight,.lit').forEach(e=>e.classList.remove('lit','highlight'))
+ if(!link)return
+ link.classList.add('lit')
+ let p=link.closest('.eq').previousElementSibling
+ while(p&&!p.matches('figure'))p=p.previousElementSibling
+ if(!p)return
+ for(let f of [p,fig===p&&panel.querySelector('figure')])if(f){
+ f.classList.add('highlight');f.querySelector('[data-wire="'+link.dataset.link+'"]')?.classList.add('lit')
+ }
+ }
+ on(root,'pointerover',e=>{
+ if(e.pointerType!=='mouse')return
+ const link=e.target.closest('[data-link]');if(link)mark(link)
+ const span=e.target.closest('.conceptWord')
+ if(span){clearTimeout(delay);clearTimeout(timeout);delay=setTimeout(()=>showTip(span),link?750:320)}
+ })
+ on(root,'pointerout',e=>{if(e.target.closest('.conceptWord'))hideSoon();if(e.target.closest('[data-link]'))mark(null)})
+ on(root,'focusin',e=>{if(e.target.closest('[data-link]'))mark(e.target.closest('[data-link]'));else if(e.target.matches('.conceptWord')&&e.target.matches(':focus-visible'))showTip(e.target)})
+ on(root,'focusout',e=>{if(e.target.closest('[data-link]'))mark(null);if(!tip.contains(e.relatedTarget))closeTip()})
+ on(document,'click',e=>{
+ const span=e.target.closest('.conceptWord'),link=e.target.closest('[data-link]')
+ if(link){
+ mark(link)
+ if(pic.hidden===false&&fig?.classList.contains('highlight')){openTab(pic,true);mark(link)}
+ else if(span)showTip(span)
+ }else if(span&&root.contains(span))showTip(span)
+ else if(!tip.contains(e.target))closeTip()
+ if(!panel.contains(e.target)&&!rail.contains(e.target)&&!pinned&&!link)close()
+ })
+ on(document,'keydown',e=>{
+ if(e.key==='Escape'){closeTip();close();mark(null)}
+ if(['Enter',' '].includes(e.key)&&e.target.matches('.conceptWord,[data-link]')){e.preventDefault();e.target.click()}
+ })
+ const figs=[...root.querySelectorAll('figure')].filter(f=>!f.closest('details')&&f.querySelector('svg')&&!f.querySelector('input,canvas'))
+ const stops=[...root.querySelectorAll('h2,.practice,.tryNumber,.codeRoom,footer,figure')]
+ const pairs=figs.map(f=>{
+ let bound=f.closest('.practice,.nodePart,.tryNumber')
+ let after=stops.filter(x=>!f.contains(x)&&f.compareDocumentPosition(x)&4&&(!bound||x.matches('figure')))
+ if(!bound&&after[0]?.matches('h2')&&f.nextElementSibling===after[0])after.shift()
+ let end=after[0]
+ return {f,bound,end}
+ })
+ function update(){
+ frame=0
+ const top=Math.max(0,document.querySelector('nav').getBoundingClientRect().bottom)
+ document.body.style.setProperty('--readerTop',Math.round(top+14)+'px')
+ let next
+ for(let {f,bound,end} of pairs){
+ let b=f.getBoundingClientRect()
+ if(!b.height||b.bottom>top+1)continue
+ if((bound&&bound.getBoundingClientRect().bottom<=top+40)||(end&&end.getBoundingClientRect().top<=top+40))continue
+ next=f
+ }
+ if(next!==fig){if(owner===pic)close();fig=next;pic.hidden=!fig
+ if(fig)pic.setAttribute('aria-label','Show '+(fig.dataset.book||fig.querySelector('figcaption')?.textContent||'previous figure'))}
+ }
+ const schedule=()=>{if(!frame)frame=setTimeout(update,24)}
+ on(window,'scroll',()=>{closeTip();schedule()});on(window,'resize',schedule);on(root,'click',schedule)
+ const watch=new ResizeObserver(schedule);watch.observe(root)
+ signal.addEventListener('abort',()=>{watch.disconnect();clearTimeout(frame);closeTip();close();rail.remove();panel.remove();tip.remove()},{once:true})
+ if(pilot){
+ const input=root.querySelector('.plot87 input'),samples=JSON.parse(input.dataset.samples)
+ const refresh=()=>{
+ const [,R,Y]=samples[+input.value][2].split(' = ').map(parseFloat)
+ for(let f of [root,panel]){
+ const group=f.querySelector('[data-read="live"]')
+ if(!group)continue
+ group.children[0].textContent=+(6-Y).toFixed(3)+' V';group.children[1].textContent=+Y.toFixed(3)+' V'
+ f.querySelector('[data-read="r"] text').textContent=R===0?'Wire · 0 Ω':R+' kΩ'
+ }
+ }
+ on(input,'input',refresh);refresh()
+ const guess=root.querySelector('.nodeGuess')
+ ;[...guess.querySelectorAll('button')].forEach((button,i)=>on(button,'click',()=>{
+ for(let b of guess.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button))
+ guess.querySelector('p').textContent=(i===1?'Yes. ':'Try increasing R from 1 kΩ to 2 kΩ. ')+'Less current reaches the right resistor. Its voltage falls from 2.4 V to 2 V.'
+ }))
+ const q=root.querySelector('.tryNumber')
+ on(q,'submit',()=>{
+ const field=q.querySelector('input').value.trim().replace('−','-').replace(',','.')
+ const msg={'5':'That is the potential at x. Follow the red lead to y and subtract the bridge drop.','-1':'The magnitude is right. Which probe is at ground? Red minus black sets the sign.','2.4':'That was the result with a 1 kΩ bridge. Use 8 kΩ in this circuit.','6':'That is x + y. Use the ratio of the two resistance values to separate them.'}[+field]
+ if(msg)q.querySelector('output').textContent=msg
+ })
+ }
+ update()
+}
+
 const paperArt="<svg class=\"fold\" viewBox=\"0 0 442 288\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" focusable=\"false\"><text x=\"0\" y=\"60\" transform=\"matrix(1 .47 0 1 217 -111)\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\" fill=\"var(--green)\">ALGO</text><text x=\"0\" y=\"60\" transform=\"matrix(1 .47 -0.9344262295081968 0.47540983606557374 217 -50)\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\" fill=\"var(--green)\">DATA</text><text x=\"0\" y=\"60\" transform=\"matrix(1 .47 0 1 160 -21)\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\" fill=\"var(--blue)\">ALGO</text><text x=\"0\" y=\"60\" transform=\"matrix(1 .47 -0.9344262295081968 0.47540983606557374 160 40)\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\" fill=\"var(--blue)\">DATA</text><text x=\"0\" y=\"60\" transform=\"matrix(1 .47 0 1 103 69)\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\" fill=\"var(--green)\">ALGO</text><text x=\"0\" y=\"60\" transform=\"matrix(1 .47 -0.9344262295081968 0.47540983606557374 103 130)\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\" fill=\"var(--green)\">DATA</text><text x=\"0\" y=\"60\" transform=\"matrix(1 .47 0 1 46 159)\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\" fill=\"var(--blue)\">ALGO</text><text x=\"0\" y=\"60\" transform=\"matrix(1 .47 -0.9344262295081968 0.47540983606557374 46 220)\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\" fill=\"var(--blue)\">DATA</text><text x=\"0\" y=\"60\" transform=\"matrix(1 .47 0 1 -11 249)\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\" fill=\"var(--green)\">ALGO</text><text x=\"0\" y=\"60\" transform=\"matrix(1 .47 -0.9344262295081968 0.47540983606557374 -11 310)\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\" fill=\"var(--green)\">DATA</text></svg>"
 function decorateTitle(heading){
  const title=heading.querySelector('h1'),label=heading.querySelector('small')
@@ -817,7 +1060,7 @@ b.innerHTML=home+'<p class="muted">'+entries.filter((_,k)=>done(k)).length+' of 
 b.innerHTML='<div class="doc">'+entries[i][1]+'<footer>'+(i?a(i-1,'← Previous'):'<a href="?">Contents</a>')+'<label><input id="done" type="checkbox"> Read</label>'+(i<14?a(i+1,'Next lesson →'):'<a href="?">Contents →</a>')+'</footer></div>'
 $('#done').checked=done(i);$('#done').onchange=e=>save(key(i),+e.target.checked)
 save('last'+course,i+1);save('hubLast',course)
-if(typeof labs=='function') labs(i);startStudy()
+if(typeof labs=='function') labs(i);startStudy();mountReader(b.querySelector(".doc"),studySubject+active,studyAbort.signal)
 }
 if(!entries[i]){
  studyOverview(b)
