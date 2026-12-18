@@ -167,7 +167,7 @@ body .lessonViz [hidden]{display:none}
 @media print{body .lessonViz .vizTabs{display:none}body .lessonViz .vizFrame[hidden]{display:block}body .doc .lessonViz{break-inside:auto}body .lessonViz .vizFrame{break-inside:avoid}body .lessonViz .vizFrame svg{max-width:400px}}
 body{--cv:#76deff;--ca:#ffdf71;--cr:#ffad70;--cg:#79e2ad;--cq:#c7acff;--cp:#ff9ecb;--cs:#bed0e6}
 body.light{--cv:#006383;--ca:#7b5500;--cr:#a43d00;--cg:#00613d;--cq:#6440a0;--cp:#a02560;--cs:#455969}
-body .conceptWord{color:var(--tone);font-weight:600;cursor:help;border-bottom:1px dotted color-mix(in srgb,currentColor 48%,transparent)}
+body .conceptWord{color:var(--tone);cursor:help;text-decoration:none;border:0}
 body .conceptWord:focus-visible,body [data-link]:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 body.noTones .conceptWord{color:inherit}
 body .doc .nodeFig,.readPane .nodeFig{background:var(--tile);border:1px solid var(--edge);color:var(--ink);padding:16px;margin:18px 0;border-radius:16px}
@@ -181,14 +181,7 @@ body .nodePart [data-link].lit{background:color-mix(in srgb,var(--blue) 22%,tran
 body .nodePart .eq{line-height:1.85;white-space:normal;text-wrap:balance}
 body .nodePart .tryNumber .nodeFig{background:var(--paper)}
 body .nodePart .nodeGuess p{color:var(--green)}
-body .readRail{position:fixed;top:var(--readerTop);right:0;display:grid;gap:7px;z-index:90;justify-items:end}
-body .readRail button,body .readPane button{font:600 14px/1.3 var(--sans,"Google Sans",Arial);min-height:38px;cursor:pointer;background:var(--tile);color:var(--bright);border:1px solid var(--edge);border-radius:24px;padding:8px 13px}
-body .readRail button{width:44px;height:44px;border-radius:13px 0 0 13px;border-right:none;padding:7px 5px;color:var(--cv);box-shadow:0 3px 14px #0002;transition:width .18s ease}
-body .readRail button:hover,body .readRail button[aria-expanded=true]{width:51px;background:var(--cv);color:var(--paper)}
-body .readRail button:first-child{color:var(--ca)}
-body .readRail button:first-child:is(:hover,[aria-expanded=true]){color:var(--paper);background:var(--ca)}
-body .readRail svg{width:23px;height:23px;vertical-align:middle}
-body .readPane{box-sizing:border-box;position:fixed;z-index:96;top:var(--readerTop);right:50px;width:min(410px,calc(100vw - 64px));max-height:calc(100dvh - var(--readerTop) - 16px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--edge);background:var(--paper);color:var(--ink);border-radius:18px;box-shadow:0 14px 54px #0004;padding:15px;font:400 16px/1.5 var(--sans,"Google Sans",Arial)}
+body .readPane{box-sizing:border-box;position:fixed;z-index:96;top:var(--readerTop);right:47px;width:min(410px,calc(100vw - 64px));max-height:calc(100dvh - var(--readerTop) - 16px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--edge);background:var(--paper);color:var(--ink);border-radius:15px;box-shadow:0 10px 38px #0004;padding:15px;font:400 16px/1.5 var(--sans,"Google Sans",Arial)}
 body .readPane[hidden],body .readRail [hidden]{display:none!important}
 body .readPane .readHead{display:flex;align-items:center;gap:6px;margin-bottom:10px;position:sticky;top:-15px;background:var(--paper);padding:8px 0;z-index:2}
 body .readHead strong{margin-right:auto;line-height:1.2;color:var(--bright)}
@@ -202,9 +195,39 @@ body .readPane .readDef b{color:var(--tone)}
 body .readPane.tip{z-index:110;width:min(332px,calc(100vw - 24px));right:auto;max-height:min(350px,60dvh);font-size:15px}
 body .readPane.tip .readHead strong{color:var(--tone)}
 body .readPane .readExample{background:var(--tile);border-radius:10px;padding:10px;font-size:15px}
-@media(max-width:800px){body .readRail button,body .readRail button:is(:hover,[aria-expanded=true]){width:31px;height:40px;padding:4px}body .readRail svg{width:18px}body .readPane:not(.tip){right:32px;width:calc(100vw - 40px);padding:10px}body:has(.readRail) main .doc{padding-right:17px}body .nodePart .nodeFig{padding:7px;margin-inline:-6px}body .nodePart .tryNumber .nodeFig{margin-inline:-12px}}
+@media(max-width:800px){body .readPane:not(.tip){right:32px;width:calc(100vw - 40px);padding:10px}body:has(.readRail) main .doc{padding-right:17px}body .nodePart .nodeFig{padding:7px;margin-inline:-6px}body .nodePart .tryNumber .nodeFig{margin-inline:-12px}}
 @media print{body .readRail,body .readPane{display:none!important}body .nodePart{--cv:#075d78;--ca:#694600;--cr:#903600;--bright:#111;--ink:#111;--tile:#fff}body .conceptWord{color:inherit;border:0}body .nodeFig [data-wire]{opacity:1!important}}
-@media(prefers-reduced-motion:reduce){body .readRail button{transition:none}}
+body .readRail{position:fixed;top:var(--readerTop);right:0;display:grid;gap:3px;z-index:90;--tab:38px;--length:119px}
+body .readRail button:not(.busy){
+ --paperTab:#ffe192;position:relative;display:grid;place-items:center;box-sizing:border-box;
+ width:var(--tab);height:var(--length);min-height:0;margin:0;padding:0;
+ background:linear-gradient(90deg,transparent 85%,#0001),var(--paperTab);
+ clip-path:polygon(100% 0,100% 100%,6% 91%,0 88%,0 12%,6% 9%);
+ color:#152634;border:0;border-radius:0;box-shadow:none;
+ font:700 13px/1 var(--sans,"Google Sans",Arial);letter-spacing:.03em;cursor:pointer;
+ transition:filter .12s,transform .15s;transform-origin:100% 50%;
+}
+body .readRail button+button:not(.busy){--paperTab:#8cddf4}
+body .readRail button:not(.busy):is(:hover,:focus-visible,[aria-expanded=true]){transform:scaleX(1.09);filter:brightness(1.08);box-shadow:inset 4px 0 #18344755}
+body .readRail button:not(.busy):focus-visible{box-shadow:inset 0 0 0 4px #0e7599}
+body .readRail .tabInk{display:flex;align-items:center;gap:8px;writing-mode:vertical-rl;white-space:nowrap}
+body .readRail svg{width:17px;height:17px}
+body :is(.readRail,.readPane) button,body :is(.readRail,.readPane) .pullLabel,body .conceptWord,body .conceptWord .pullLabel{translate:none!important}
+body .conceptWord>.pullLabel{display:inline;vertical-align:baseline}
+body .readPane button:not(.busy){min-height:30px;padding:6px 11px;font-size:13px;border-radius:9px;cursor:pointer}
+body .readPane button[data-close]:not(.busy){width:30px;height:30px;padding:0;background:transparent;border:0;color:var(--soft);box-shadow:none}
+body .readPane button[data-close]:hover{color:var(--bright);background:var(--tile)}
+body .readPane.tip{font-size:14px;line-height:1.55;border-radius:12px;padding:12px 15px;box-shadow:0 8px 26px #0003;border-top:2px solid var(--tone)}
+body .readPane.tip .readHead{top:-12px;padding:0;margin:0;font-size:15px}
+body .readPane.tip p{margin:5px 0 10px}
+body .readPane.tip .readExample{font-size:14px;border-radius:7px;padding:8px 10px}
+body .readPane:not(.tip){transform-origin:right top;animation:openIndex .145s cubic-bezier(.18,.78,.28,1)}
+@keyframes openIndex{from{opacity:.3;transform:translateX(19px) scale(.96)}to{opacity:1;transform:none}}
+body .readRail button.folding{opacity:var(--fold);transform:scaleX(var(--fold));pointer-events:none;transition:none}
+@media screen{body .doc figure.docking{position:relative;z-index:6;transform-origin:0 0;transform:var(--flight);opacity:var(--fade);will-change:transform,opacity;pointer-events:none;transition:none;animation:none}}
+@media(max-width:800px){body .readRail{--tab:28px;--length:98px}body .readRail button:not(.busy){font-size:11px}body .readRail .tabInk{gap:5px}body .readRail svg{width:14px;height:14px}}
+@media(max-height:460px){body .readRail{--length:74px}body .readRail svg{display:none}}
+@media(prefers-reduced-motion:reduce){body .readRail button:not(.busy){transition:none}body .readPane:not(.tip){animation:none}}
 body{--m-ac:var(--green,#78dfc4);--m-bg:var(--paper,#0d1521);--m-fg:var(--bright,#eaf1fa);--m-edge:var(--edge,#35485f);--m-tile:var(--tile,#162334);--spring:cubic-bezier(.19,.89,.28,1.18)}
 body .m-btn{font:inherit;line-height:1.35;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;background:var(--m-tile);border:1px solid var(--m-edge);color:var(--m-fg);border-radius:24px;padding:8px 13px}
 body .m-btn:hover{color:var(--m-ac);border-color:currentColor}
@@ -952,7 +975,7 @@ function mountReader(root,id,signal){
  paint()
  const rail=el('div','readRail'),panel=el('div','readPane'),tip=el('div','readPane tip')
  const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="'+d+'"/></svg>'
- const btn=(name,symbol)=>'<button type="button" aria-label="'+name+'" aria-expanded="false">'+symbol+'</button>'
+ const btn=(name,symbol)=>'<button type="button" aria-label="'+name+'" aria-expanded="false"><span class="tabInk">'+symbol+(name.startsWith('Quick')?'Glossary':'Figure')+'</span></button>'
  rail.innerHTML=btn('Quick reference',icon('M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21'))+btn('Show current figure',icon('M3 4H21V20H3ZM3 17L9 10L13 14L16 11L21 16M16 8h1'))
  const [book,pic]=rail.children
  pic.hidden=panel.hidden=tip.hidden=true
@@ -961,9 +984,9 @@ function mountReader(root,id,signal){
  document.body.classList.toggle('noTones',get('noTones')==='1')
  const title=k=>dictionary[k][1].split('|')[0],tone=k=>'var(--c'+dictionary[k][0]+')'
  const head=(s,pin)=>'<div class="readHead"><strong>'+s+'</strong>'+(pin?'<button type="button" data-pin>Pin</button>':'')+'<button type="button" aria-label="Close" data-close>✕</button></div>'
- let target,hover,leave,delay,timeout,pinned=false,owner,fig,frame
- const closeTip=()=>{clearTimeout(delay);clearTimeout(timeout);tip.hidden=true;target=null}
- const close=()=>{clearTimeout(hover);clearTimeout(leave);pinned=false;panel.hidden=true;panel.replaceChildren();if(owner)owner.setAttribute('aria-expanded','false');owner=null}
+ let target,leave,timeout,pinned=false,owner,fig,frame
+ const closeTip=()=>{clearTimeout(timeout);tip.hidden=true;target=null}
+ const close=()=>{clearTimeout(leave);pinned=false;panel.hidden=true;panel.replaceChildren();if(owner)owner.setAttribute('aria-expanded','false');owner=null}
  function showTip(span){
  closeTip();target=span
  const k=+span.dataset.def,[,names,unit,def,example]=dictionary[k]
@@ -978,12 +1001,12 @@ function mountReader(root,id,signal){
  tip.style.left=Math.max(10,Math.min(innerWidth-tip.offsetWidth-12,b.left-24))+'px'
  tip.style.top=Math.max(7,Math.min(innerHeight-h-8,b.bottom+8+h<innerHeight?b.bottom+8:b.top-h-8))+'px'
  }
- const hideSoon=()=>{clearTimeout(delay);timeout=setTimeout(closeTip,260)}
+ const hideSoon=()=>{timeout=setTimeout(closeTip,150)}
  on(tip,'pointerenter',()=>clearTimeout(timeout));on(tip,'pointerleave',hideSoon)
  on(tip,'click',e=>{if(e.target.closest('[data-close]'))closeTip()})
  function openTab(b,lock){
- clearTimeout(leave);clearTimeout(hover);closeTip()
- if(b===pic&&!fig)return
+ clearTimeout(leave);closeTip()
+ if(b===pic&&(!fig||pic.inert))return
  if(owner!==b){
  close();owner=b;b.setAttribute('aria-expanded','true')
  panel.hidden=false;panel.scrollTop=0
@@ -997,15 +1020,15 @@ function mountReader(root,id,signal){
  copy.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'))
  copy.querySelectorAll('.conceptWord').forEach(x=>x.replaceWith(x.textContent))
  copy.querySelectorAll('.vizTabs button').forEach((x,i)=>x.onclick=()=>fig.querySelectorAll('.vizTabs button')[i].click())
- if(copy.querySelector('[data-read]'))copy.querySelector('p').textContent='Change R with the slider in the lesson.'
+ if(copy.querySelector('[data-read="live"]'))copy.querySelector('p').textContent='Change R with the slider in the lesson.'
  panel.append(copy)
  }
  }
  pinned=lock;panel.querySelector('[data-pin]').textContent=lock?'Unpin':'Pin'
  }
- const unhover=()=>{clearTimeout(hover);if(!pinned)leave=setTimeout(close,340)}
+ const unhover=()=>{if(!pinned)leave=setTimeout(close,200)}
  for(const b of [book,pic]){
- on(b,'pointerenter',e=>{clearTimeout(leave);if(e.pointerType==='mouse'&&!pinned)hover=setTimeout(()=>openTab(b,false),210)})
+ on(b,'pointerenter',e=>{clearTimeout(leave);if(e.pointerType==='mouse'&&!pinned)openTab(b,false)})
  on(b,'pointerleave',unhover)
  on(b,'click',()=>owner===b&&pinned?close():openTab(b,true))
  }
@@ -1031,7 +1054,7 @@ function mountReader(root,id,signal){
  if(e.pointerType!=='mouse')return
  const link=e.target.closest('[data-link]');if(link)mark(link)
  const span=e.target.closest('.conceptWord')
- if(span){clearTimeout(delay);clearTimeout(timeout);delay=setTimeout(()=>showTip(span),link?750:320)}
+ if(span){clearTimeout(timeout);showTip(span)}
  })
  on(root,'pointerout',e=>{if(e.target.closest('.conceptWord'))hideSoon();if(e.target.closest('[data-link]'))mark(null)})
  on(root,'focusin',e=>{if(e.target.closest('[data-link]'))mark(e.target.closest('[data-link]'));else if(e.target.matches('.conceptWord')&&e.target.matches(':focus-visible'))showTip(e.target)})
@@ -1059,24 +1082,67 @@ function mountReader(root,id,signal){
  let end=after[0]
  return {f,bound,end}
  })
+ const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
+ let flight,lastTop
+ function resetFlight(){
+ if(!flight)return
+ const f=flight.f
+ f.classList.remove('docking')
+ f.style.removeProperty('--flight');f.style.removeProperty('--fade')
+ flight=null
+ }
  function update(){
  frame=0
  const top=Math.max(0,document.querySelector('nav').getBoundingClientRect().bottom)
- document.body.style.setProperty('--readerTop',Math.round(top+14)+'px')
- let next
+ const railTop=Math.round(top+12)
+ if(lastTop!==railTop){document.body.style.setProperty('--readerTop',railTop+'px');lastTop=railTop}
+ let next,moving
  for(let {f,bound,end} of pairs){
- let b=f.getBoundingClientRect()
- if(!b.height||b.bottom>top+1)continue
+ const b=f.getBoundingClientRect()
+ // Recover the original layout box even while the figure is transformed.
+ const own=flight?.f===f?flight:null
+ const y=b.top-(own?.dy||0),h=b.height/(own?.scale||1)
+ if(!h||y>=top)continue
  if((bound&&bound.getBoundingClientRect().bottom<=top+40)||(end&&end.getBoundingClientRect().top<=top+40))continue
- next=f
+ if(y+h<=top+0.5)next=f
+ else if(!reduceMotion.matches&&!f.querySelector(':focus-visible')){
+ moving={f,y,h,x:b.left-(own?.dx||0),w:b.width/(own?.scale||1)}
  }
- if(next!==fig){if(owner===pic)close();fig=next;pic.hidden=!fig
+ }
+ if(flight?.f!==moving?.f)resetFlight()
+ let fold=0
+ if(moving){
+ const {f,x,y,w,h}=moving
+ const p=Math.min(1,(top-y)/h),ease=1-(1-p)**1.55
+ const tabW=book.offsetWidth,tabH=book.offsetHeight
+ const endX=document.documentElement.clientWidth-tabW/2,endY=railTop+tabH*1.5+3
+ const scale=1-ease*(1-tabW/w)
+ const dx=(endX-x-w/2)*ease+(1-scale)*w/2
+ // Stay above the next line until the drawing reaches the page margin.
+ const room=Math.max(0,Math.min(1,(x+dx-root.getBoundingClientRect().right)/90))
+ const finish=Math.max(0,Math.min(1,(p-.68)/.31))
+ const approach=Math.max(room,finish*finish*(3-2*finish))
+ const freeY=(endY-top-h*scale/2)*ease
+ const safeY=Math.min(freeY,h*(1-p-scale))
+ const dy=top-y+safeY+(freeY-safeY)*approach
+ fold=Math.max(0,Math.min(1,(p-.80)/.19))
+ flight={f,dx,dy,scale}
+ f.classList.add('docking')
+ f.style.setProperty('--flight','translate3d('+dx+'px,'+dy+'px,0) scale('+scale+')')
+ f.style.setProperty('--fade',String(1-fold))
+ }
+ if(next!==fig){if(owner===pic)close();fig=next
  if(fig)pic.setAttribute('aria-label','Show '+(fig.dataset.book||fig.querySelector('figcaption')?.textContent||'previous figure'))}
+ pic.hidden=!fig&&!fold
+ pic.inert=!fig
+ pic.classList.toggle('folding',!fig&&fold>0)
+ if(fold)pic.style.setProperty('--fold',String(fold))
  }
  const schedule=()=>{if(!frame)frame=setTimeout(update,24)}
- on(window,'scroll',()=>{closeTip();schedule()});on(window,'resize',schedule);on(root,'click',schedule)
+ on(window,'scroll',()=>{closeTip();clearTimeout(frame);update()});on(window,'resize',schedule);on(root,'click',schedule)
+ on(reduceMotion,'change',schedule)
  const watch=new ResizeObserver(schedule);watch.observe(root)
- signal.addEventListener('abort',()=>{watch.disconnect();clearTimeout(frame);closeTip();close();rail.remove();panel.remove();tip.remove()},{once:true})
+ signal.addEventListener('abort',()=>{watch.disconnect();clearTimeout(frame);resetFlight();closeTip();close();rail.remove();panel.remove();tip.remove()},{once:true})
  if(pilot){
  const input=root.querySelector('.plot87 input'),samples=JSON.parse(input.dataset.samples)
  const refresh=()=>{
