@@ -6,6 +6,77 @@ article{transition:transform .24s ease,border-color .24s,box-shadow .24s;backgro
 article:focus-within,article:hover{box-shadow:0 12px 30px #04091455;border-color:var(--tone)}
 
 @media(prefers-reduced-motion:no-preference) and (hover:hover){article:hover{transform:translateY(-4px)}article:hover svg{filter:drop-shadow(0 0 7px currentColor)}}
+body{--m-ac:var(--green,#78dfc4);--m-bg:var(--paper,#0d1521);--m-fg:var(--bright,#eaf1fa);--m-edge:var(--edge,#35485f);--m-tile:var(--tile,#162334);--spring:cubic-bezier(.19,.89,.28,1.18)}
+body .m-btn{font:inherit;line-height:1.35;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;background:var(--m-tile);border:1px solid var(--m-edge);color:var(--m-fg);border-radius:24px;padding:8px 13px}
+body .m-btn:hover{color:var(--m-ac);border-color:currentColor}
+.m-btn svg{color:inherit;display:block;width:27px;height:27px;flex:none}
+body .loveM{white-space:nowrap;margin-left:5px}
+body .findM svg{width:20px;height:20px;flex:none}
+body .findM:not(.expanded) svg{transform:translateX(2px) rotate(-12deg)}
+body .findM.expanded svg{transform:translateX(-1px) rotate(0deg)}
+body .findM.expanded:before{content:'';position:absolute;inset:auto 18px 1px;height:2px;pointer-events:none;background:var(--m-ac);transform-origin:left;animation:unrollM .5s ease both}
+@keyframes unrollM{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.m-btn:focus-visible,.rail button:focus-visible{outline:2px solid var(--m-ac);outline-offset:3px}
+body input[type=checkbox].squash{appearance:none;display:inline-block;width:38px;height:22px;border:0;padding:3px;margin:0 4px;vertical-align:middle;border-radius:20px;background:#62748b;cursor:pointer;transition:background .26s}
+.squash:before{content:'';display:block;background:white;width:16px;height:16px;box-shadow:0 1px 3px #0004;border-radius:20px;transition:transform .39s var(--spring)}
+body input.squash:checked{background:#119772}
+.squash:checked:before{transform:translateX(16px)}
+.squash.toOn:before{animation:sq .4s both}
+.squash.toOff:before{animation:sq .4s reverse both}
+@keyframes sq{0%{transform:translateX(0)}47%{transform:translateX(8px) scale(1.7,.83)}80%{transform:translateX(16px) scale(.93,1.06)}100%{transform:translateX(16px)}}
+body .hold{position:relative;isolation:isolate;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.hold:before{content:'';inset:0;position:absolute;background:color-mix(in srgb,#ff6262 42%,transparent);transform-origin:left;transform:scaleX(0);transition:transform .32s ease-out;z-index:-1}
+.hold.holding:before{transform:scaleX(1);transition-duration:.85s;transition-timing-function:linear}
+.magnet{translate:var(--pull,none)}
+.magnet>.pullLabel{display:inline-block;vertical-align:middle;translate:var(--lean,none);pointer-events:none}
+.magnet>.pullLabel *{pointer-events:none}
+.loveM>.pullLabel{display:inline-flex;align-items:center;gap:7px}
+footer a.magnet,nav a.magnet,article .row a.magnet{display:inline-block}
+@media(prefers-reduced-motion:reduce),(pointer:coarse){.magnet,.magnet>.pullLabel,.rail i{translate:none!important}}
+.rail{display:flex;position:relative;background:var(--m-tile);padding:4px;border:1px solid var(--m-edge);border-radius:30px;gap:2px;max-width:100%;isolation:isolate}
+.rail button{cursor:pointer;background:none;border:0;font:600 14px Arial;color:var(--m-fg);padding:9px 16px;border-radius:24px;transition:color .25s}
+.rail button[aria-pressed=true]{color:var(--m-bg)}
+.rail i{position:absolute;inset:4px auto;z-index:-1;border-radius:24px;background:var(--m-ac);transition:left .38s var(--spring),right .38s var(--spring)}
+.rail i.forward{transition-delay:.095s,0s}.rail i.back{transition-delay:0s,.095s}
+body .handoff{position:relative;isolation:isolate}
+.handoff:before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;background:linear-gradient(110deg,transparent 34%,#ffffff19 44%,transparent 53%) 100% 0/250% 100%,linear-gradient(var(--m-edge),var(--m-edge)) 18px 22%/32% 14px no-repeat,linear-gradient(var(--m-edge),var(--m-edge)) 18px 52%/80% 10px no-repeat,linear-gradient(var(--m-edge),var(--m-edge)) 18px 72%/58% 10px no-repeat,var(--m-tile);mask-image:linear-gradient(110deg,transparent 36%,black 54%);mask-size:300% 100%;animation:revealM .6s ease both}
+@keyframes revealM{0%{mask-position:100% 0;background-position:100% 0,18px 22%,18px 52%,18px 72%}100%{mask-position:0 0;background-position:0 0,18px 22%,18px 52%,18px 72%}}
+body .runM{position:relative;isolation:isolate}
+.runM:after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,var(--m-ac) var(--pct),var(--m-edge) var(--pct));transform:scaleY(.21);opacity:0;transition:opacity .15s;border-radius:30px}
+body .runM.busy{color:transparent!important;background:transparent!important;border-color:transparent!important;box-shadow:none}
+.runM.busy:after{opacity:1;animation:intoBar .48s both}
+@property --pct{syntax:"<percentage>";inherits:false;initial-value:0%}
+@keyframes intoBar{0%,100%{transform:scaleY(1);background-color:var(--m-ac)}20%{transform:scaleY(.2);--pct:0%}78%{transform:scaleY(.2);--pct:100%}100%{--pct:100%}}
+.moreM{position:relative}
+body .moreMenu{position:absolute;top:calc(100% + 9px);right:0;z-index:8;display:grid;min-width:170px;padding:7px;border-radius:16px;background:var(--m-tile);box-shadow:0 14px 36px #0003;border:1px solid var(--m-edge);transform-origin:calc(100% - 20px) -6px;transition:opacity .18s,transform .26s var(--spring),visibility .22s}
+.moreMenu button{text-align:left;background:none;border:0;color:var(--m-fg);padding:10px;cursor:pointer}
+.moreMenu button:hover{background:var(--m-bg);color:var(--m-ac)}
+.moreM:not(.opened) .moreMenu{opacity:0;visibility:hidden;transform:scale(.22)}
+.findM{display:flex;align-items:center;position:relative;max-width:100%;height:48px;width:min(100%,340px);transition:width .5s var(--spring);cursor:text}
+.findM.expanded{width:100%}
+.findM svg{position:absolute;left:15px;pointer-events:none;z-index:1;transition:transform .5s var(--spring);color:var(--m-ac)}
+.findM:not(.expanded) svg{transform:translateX(4px) rotate(-35deg)}
+body .findM #search{width:100%;padding:10px 12px 10px 46px;border-radius:28px;min-width:0;margin:0;transition:background .25s,border-color .25s}
+.findM.expanded #search{border-color:var(--m-ac);outline:1px solid var(--m-ac)}
+nav .findM{height:40px;margin-left:auto;width:170px}nav .findM.expanded{width:min(35vw,400px)}
+nav #results{top:calc(var(--nav-bottom,64px) + 4px)}
+body .tiltM{position:fixed;pointer-events:none;z-index:12;padding:5px 11px;background:var(--m-fg);color:var(--m-bg);font:600 14px Arial;border-radius:10px;transform-origin:50% 140%;transition:rotate .15s var(--spring),opacity .16s,scale .25s var(--spring);opacity:0;scale:.7}
+.tiltM.live{scale:1;opacity:1}
+.tiltM:after{content:'';position:absolute;bottom:-4px;left:calc(50% - 5px);width:10px;height:10px;background:inherit;transform:rotate(45deg)}
+body .loveM{padding:5px 11px 5px 8px;font-size:14px;vertical-align:middle;margin:6px 6px 6px 0}
+.loveM[aria-pressed=true]{border-color:#ff647e;color:var(--m-fg)}
+.loveM .waveM{transform:translateY(31px);transition:transform .5s ease-in-out}
+.loveM[aria-pressed=true] .waveM{transform:translateY(0);transition-duration:.79s}
+.loveM .surf{transform-origin:16px 16px}
+.loveM[aria-pressed=true] .surf{animation:sloshM .97s ease-in-out}
+@keyframes sloshM{0%{transform:rotate(0)}30%{transform:rotate(22deg) translateX(4px)}54%{transform:rotate(-17deg) translateX(-6px)}75%{transform:rotate(9deg)}92%{transform:rotate(-3deg)}}
+.savedM{grid-column:1/-1}
+.savedM a{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid var(--m-edge);flex-wrap:wrap}
+@media(max-width:740px){nav .findM,nav .findM.expanded{order:6;width:100%}nav .moreM{margin-left:auto}.rail button{padding:9px 12px}}
+@media(prefers-reduced-motion:reduce){.handoff:before{display:none}body :is(.squash,.runM,.squash:before,.runM:after,.waveM,.surf,.tiltM,.magnet,.rail i,.findM,.findM svg,.moreMenu){transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){.findM:before{display:none}}
+@media print{.handoff:before,.loveM,.tiltM,.rail,.findM,.moreM{display:none!important}}
+
 </style>
 <main><header><b>◈ &nbsp; STUDY HUB</b><small id="total"></small></header>
 <h1>PoliTo Study Hub</h1><p>Independent student project · Used ChatGPT for explanations, examples and interactive exercises.</p>
@@ -13,7 +84,7 @@ article:focus-within,article:hover{box-shadow:0 12px 30px #04091455;border-color
 <div id="matches" aria-live="polite"></div><section><h2>All courses</h2><a id="resume"></a></section><div id="list"></div>
 <footer>Progress is stored in this browser on this device. No account required. This independent project is not affiliated with Politecnico di Torino.</footer></main>
 <script>
-const courses=[["circuits","Circuit Theory","Change a source and follow the current, voltage and power readings.","#78dfc4","M4 20H13L16 13L22 27L28 13L34 27L40 13L44 20H54M4 20V42H25M31 42H54V20M25 35V49M31 39V45",["Current, voltage and power","Series and parallel reduction","Millman’s theorem","Superposition","Thévenin and Norton equivalents","Nodal analysis and MNA","Controlled sources","The operational amplifier","Reading a SPICE netlist","First-order circuits","Second-order circuits","AC steady state and phasors","Complex power","Fourier series and periodic inputs","Transfer functions, Bode plots and filters"]],["physics","Physics II","Rotate 3D models of fields, orbits, waves and polarizers.","#83bcff","M2 28Q15 -11 29 28T56 28M2 28H56M29 5V51",["Charge, force and electric field","Continuous charge distributions","Electric potential and work","Gauss’s law","Conductors in electrostatic equilibrium","Capacitance and dielectrics","Current and current density","The Lorentz force","Magnetic dipoles","Biot–Savart and Ampère’s law","Faraday’s law and Lenz’s law","Self-inductance and mutual inductance","Maxwell’s equations","Electromagnetic waves","Polarization and energy flow"]],["analysis","Mathematical Analysis II","Slice surfaces, follow paths and explore series and complex integrals.","#ffca87","M4 41H54M14 5V51M5 8Q18 72 51 9",["The Laplace transform","Inverting a Laplace transform","Domains and limits in two variables","Gradients and the Jacobian","Taylor approximation and critical points","Double integrals","Triple integrals","Line integrals and Green’s theorem","Surface integrals, Gauss and Stokes","Numerical series","Power series","Fourier coefficients","Complex functions","Contour integrals and Cauchy’s formula","Laurent series and residues"]],["algorithms","Algorithms and Data Structures","Trace algorithms, fix C code and test your own inputs.","#c5a6ff","M29 15V24H11V36M29 24H47V36M23 4H35V15H23ZM5 36H17V48H5ZM41 36H53V48H41Z",["Counting work in C","Pointers and arrays","Dynamic memory","Linked lists","Recursion and sorting","Backtracking","Abstract data types","Binary search trees","Hash tables","Heaps and priority queues","Graph traversal","Dependencies and directed graphs","Minimum spanning trees and shortest paths","Dynamic programming","Greedy algorithms"]],["oop","Object-Oriented Programming","Follow Java objects, edit method bodies and check boundary cases.","#ff9caa","M29 4L51 16V40L29 52L7 40V16ZM7 16L29 28L51 16M29 28V52",["How Java runs a program","Objects and references","Strings and arrays","Inheritance and dynamic dispatch","Interfaces and lambdas","Generic types","Lists, sets and queues","Maps and equality","Streams and reports","Exceptions and file input","Dates, time and duration","Testing with JUnit","From requirements to UML","Git and code review","Persistence and object identity"]]]
+const courses=[["circuits","Circuit Theory","Change a source and follow the current, voltage and power readings.","#78dfc4","M4 20H13L16 13L22 27L28 13L34 27L40 13L44 20H54M4 20V42H25M31 42H54V20M25 35V49M31 39V45",["Current, voltage and power","Series and parallel reduction","Millman’s theorem","Superposition","Thévenin and Norton equivalents","Nodal analysis and MNA","Controlled sources","The operational amplifier","Reading a SPICE netlist","First-order circuits","Second-order circuits","AC steady state and phasors","Complex power","Fourier series and periodic inputs","Transfer functions, Bode plots and filters"],["KCL KVL Kirchhoff Ohm ground PSC node loop branch short circuit open circuit","equivalent resistance divider","Millman conductance KCL","deactivate independent sources linearity","Norton Thévenin Thevenin load source transformation","nodal analysis modified nodal analysis supernode KCL MNA","dependent source VCCS VCVS CCCS CCVS","op amp op-amp saturation feedback","simulation netlist","RC RL time constant transient","RLC damping oscillation","sinusoid phase phasor impedance RMS","reactive apparent power power factor RMS","harmonics DC component","decibel cutoff low pass high pass frequency response"]],["physics","Physics II","Rotate 3D models of fields, orbits, waves and polarizers.","#83bcff","M2 28Q15 -11 29 28T56 28M2 28H56M29 5V51",["Charge, force and electric field","Continuous charge distributions","Electric potential and work","Gauss’s law","Conductors in electrostatic equilibrium","Capacitance and dielectrics","Current and current density","The Lorentz force","Magnetic dipoles","Biot–Savart and Ampère’s law","Faraday’s law and Lenz’s law","Self-inductance and mutual inductance","Maxwell’s equations","Electromagnetic waves","Polarization and energy flow"],["Coulomb electric force superposition","linear density continuous distribution ring","voltage potential difference electric work","Gauss flux Gaussian surface","conductor shielding cavity induction","capacitor dielectric permittivity","current density drift velocity Joule","magnetic force helix orbit","torque dipole moment","Biot Savart Ampere Ampère magnetic field","emf induced voltage induction Lenz","inductor mutual inductance back emf","displacement current Maxwell equations","wave speed wavelength frequency","Malus Poynting intensity"]],["analysis","Mathematical Analysis II","Slice surfaces, follow paths and explore series and complex integrals.","#ffca87","M4 41H54M14 5V51M5 8Q18 72 51 9",["The Laplace transform","Inverting a Laplace transform","Domains and limits in two variables","Gradients and the Jacobian","Taylor approximation and critical points","Double integrals","Triple integrals","Line integrals and Green’s theorem","Surface integrals, Gauss and Stokes","Numerical series","Power series","Fourier coefficients","Complex functions","Contour integrals and Cauchy’s formula","Laurent series and residues"],["ODE initial value differential equation","partial fractions inverse transform","multivariable continuity limit","gradient directional derivative tangent Jacobian","Hessian extrema saddle Taylor","integration order polar coordinates","cylindrical spherical volume","circulation Green conservative field","divergence theorem curl flux Stokes Gauss","series remainder comparison ratio test","radius of convergence endpoints","Fourier series harmonics orthogonality","Cauchy Riemann analytic holomorphic","contour pole singularity Cauchy","residue theorem Laurent pole"]],["algorithms","Algorithms and Data Structures","Trace algorithms, fix C code and test your own inputs.","#c5a6ff","M29 15V24H11V36M29 24H47V36M23 4H35V15H23ZM5 36H17V48H5ZM41 36H53V48H41Z",["Counting work in C","Pointers and arrays","Dynamic memory","Linked lists","Recursion and sorting","Backtracking","Abstract data types","Binary search trees","Hash tables","Heaps and priority queues","Graph traversal","Dependencies and directed graphs","Minimum spanning trees and shortest paths","Dynamic programming","Greedy algorithms"],["complexity big O asymptotic loop","pointer dereference address arithmetic","malloc realloc free heap memory","node next linked list","merge sort recursion base case","backtracking pruning permutations","ADT stack queue circular buffer","BST tree deletion traversal","linear probing collision tombstone","priority queue heapify","BFS DFS breadth first depth first queue","topological sort DAG cycle","Dijkstra Prim Kruskal MST shortest path","DP memoization coin change recurrence","greedy interval scheduling exchange argument"]],["oop","Object-Oriented Programming","Follow Java objects, edit method bodies and check boundary cases.","#ff9caa","M29 4L51 16V40L29 52L7 40V16ZM7 16L29 28L51 16M29 28V52",["How Java runs a program","Objects and references","Strings and arrays","Inheritance and dynamic dispatch","Interfaces and lambdas","Generic types","Lists, sets and queues","Maps and equality","Streams and reports","Exceptions and file input","Dates, time and duration","Testing with JUnit","From requirements to UML","Git and code review","Persistence and object identity"],["JVM bytecode main compiler integer division","aliasing reference assignment","String equals array","polymorphism overriding overload dynamic dispatch","comparator functional interface lambda","generic wildcard extends super variance","List Set Queue collections","Map HashMap equals hashCode","filter map collect lazy stream","try catch IOException parsing","DST ZoneId Instant Duration","JUnit assertion boundary test","UML multiplicity association","Git index staging HEAD diff","JPA ORM database transaction optimistic locking"]]]
 const get=k=>{try{return localStorage.getItem('study.en.'+k)}catch{}},el=id=>document.getElementById(id)
 function refresh(){
 let sum=0
@@ -22,11 +93,19 @@ const count=lessons.filter((_,i)=>get(name+i)==='1').length
 sum+=count
 const last=+get('last'+name)
 if(get('hubLast')===name&&lessons[last-1]){el('resume').textContent='Resume '+name+' · Lesson '+last+' →';el('resume').href=id+'.html?lesson='+last}
-return '<article style="--tone:'+color+'"><div class="row"><svg width="51" height="48" viewBox="0 0 58 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg><small>'+count+' / 15 complete</small></div><h3><a href="'+id+'.html">'+name+'</a></h3><p>'+desc+'</p><progress aria-label="'+name+'" value="'+count+'" max="15"></progress><div class="row">'+(lessons[last-1]?'<a href="'+id+'.html?lesson='+last+'">Resume '+last+'</a>':'')+'</div></article>'
+return '<article style="--tone:'+color+'"><div class="row"><svg width="51" height="48" viewBox="0 0 58 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg><small>'+count+' / 15 read</small></div><h3><a href="'+id+'.html">'+name+'</a></h3><p>'+desc+'</p><progress aria-label="'+name+'" value="'+count+'" max="15"></progress><div class="row">'+(lessons[last-1]?'<a href="'+id+'.html?lesson='+last+'">Resume '+last+'</a>':'')+'</div></article>'
 }).join('')
-el('total').textContent=sum+' of 75 lessons complete'
+el('total').textContent=sum+' of 75 lessons marked as read in this browser'
 }
-el('search').oninput=()=>{const q=el('search').value.toLowerCase().trim();el('matches').innerHTML=q?courses.flatMap(([id,name,,, ,lessons])=>lessons.map((t,i)=>(name+' '+t).toLowerCase().includes(q)?'<a href="'+id+'.html?lesson='+(i+1)+'"><small>'+name+' · '+(i+1)+'</small>'+t+'</a>':'')).join('')||'<p>No matching lessons.</p>':''}
+el('search').oninput=()=>{
+ const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[- ]+/g,' ')
+ const q=fold(el('search').value.trim())
+ el('matches').innerHTML=q?courses.flatMap(([id,name,,,,lessons,tags])=>lessons.map((t,i)=>{
+ const byTitle=fold(name+' '+t).includes(q)
+ if(!byTitle&&!fold(tags[i]).includes(q))return ''
+ return '<a href="'+id+'.html?lesson='+(i+1)+'"><small>'+name+' · '+(i+1)+'</small>'+t+(byTitle?'':'<small>'+tags[i]+'</small>')+'</a>'
+ })).join('')||'<p>No matching lessons.</p>':''
+}
 function renderHub(){
 refresh()
 for(const card of el('list').children){
@@ -36,4 +115,227 @@ card.onpointerleave=()=>card.style.removeProperty('--x')
 }
 }
 renderHub();onpageshow=renderHub;onstorage=renderHub
+</script><script>
+(()=>{
+const one=(s,root=document)=>root.querySelector(s),many=(s,root=document)=>[...root.querySelectorAll(s)]
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'),hub=!!one('#list')
+function make(tag,cls='',content=''){const e=document.createElement(tag);e.className=cls;e.innerHTML=content;return e}
+function button(txt,cls='m-btn'){const b=make('button',cls,txt);b.type='button';return b}
+const magneticTargets='button,[role="button"],#resume,nav a,footer a,article .row a'
+const fields=new Map()
+let controls=[],pending=0,previousFrame=0,pointer=null,dirty=true,positions=[]
+function magnet(b){
+ if(!b||!b.firstChild||b.firstElementChild?.classList.contains('pullLabel'))return
+ const label=make('span','pullLabel')
+ while(b.firstChild)label.append(b.firstChild)
+ b.append(label);b.classList.add('magnet')
+}
+function scan(){
+ controls=many(magneticTargets)
+ controls.forEach(magnet)
+ dirty=true
+}
+function schedule(){if(!pending)pending=requestAnimationFrame(tick)}
+function reset(){pointer=null;if(fields.size)schedule()}
+function tick(now){
+ pending=0
+ const dt=Math.min(.034,(now-previousFrame)/1000||.016)
+ previousFrame=now
+ let target=null,dx=0,dy=0,best=Infinity
+ if(pointer&&!reduced.matches){
+ if(dirty){
+ positions=[]
+ for(const b of controls){
+ const r=b.getBoundingClientRect(),state=fields.get(b)
+ if(!r.width||!r.height||r.bottom< -52||r.top>innerHeight+52||getComputedStyle(b).visibility==='hidden')continue
+ positions.push({b,w:r.width/2,h:r.height/2,x:r.left+r.width/2-(state?.x||0),y:r.top+r.height/2-(state?.y||0)})
+ }
+ dirty=false
+ }
+ for(const p of positions){
+ const b=p.b
+ if(b.disabled||!b.isConnected||b.closest('[inert]')||b.closest('.moreMenu')&&!b.closest('.opened'))continue
+ const x=pointer.x-p.x,y=pointer.y-p.y
+ const distance=Math.hypot(Math.max(0,Math.abs(x)-p.w),Math.max(0,Math.abs(y)-p.h))
+ const radius=Math.min(54,p.h*1.6+10)
+ if(distance>=radius)continue
+ const score=distance+.02*Math.hypot(x,y)
+ if(score>=best)continue
+ best=score;target=b
+ const t=distance/radius,blend=1-t*t*(3-2*t)
+ const capX=Math.min(19,p.w*.32),capY=Math.min(10,p.h*.44)
+ dx=capX*Math.tanh(x*.48/capX)*blend
+ dy=capY*Math.tanh(y*.5/capY)*blend
+ }
+ }
+ if(target&&!fields.has(target))fields.set(target,{x:0,y:0,vx:0,vy:0})
+ let moving=false
+ for(const [b,s] of fields){
+ const selected=b===target,tx=selected?dx:0,ty=selected?dy:0
+ const spring=selected?440:320,damp=selected?34:27
+ const steps=Math.ceil(dt/.008),step=dt/steps
+ for(let j=0;j<steps;j++){
+ s.vx+=((tx-s.x)*spring-s.vx*damp)*step
+ s.vy+=((ty-s.y)*spring-s.vy*damp)*step
+ s.x+=s.vx*step;s.y+=s.vy*step
+ }
+ const settled=Math.abs(s.x-tx)+Math.abs(s.y-ty)<.04&&Math.abs(s.vx)+Math.abs(s.vy)<.7
+ const rail=b.closest('.rail'),pill=rail&&b.getAttribute('aria-pressed')==='true'?one('i',rail):null
+ if(!b.isConnected||reduced.matches||(!selected&&settled)){
+ fields.delete(b);b.style.removeProperty('--pull');b.style.removeProperty('--lean')
+ if(pill)pill.style.translate=''
+ continue
+ }
+ const shift=s.x.toFixed(2)+'px '+s.y.toFixed(2)+'px'
+ b.style.setProperty('--pull',shift)
+ b.style.setProperty('--lean',(s.x*.38).toFixed(2)+'px '+(s.y*.38).toFixed(2)+'px')
+ if(pill)pill.style.translate=shift
+ if(!settled)moving=true
+ }
+ if(moving)schedule()
+}
+document.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||e.buttons||reduced.matches){reset();return}
+ pointer={x:e.clientX,y:e.clientY};schedule()
+},{passive:true})
+document.documentElement.addEventListener('pointerleave',reset)
+window.addEventListener('blur',reset)
+reduced.addEventListener('change',reset)
+for(const name of ['scroll','resize','transitionend','toggle','click','focusin']){
+ window.addEventListener(name,()=>{dirty=true;if(name==='scroll'||name==='click')reset()},{capture:true,passive:true})
+}
+const observer=new MutationObserver(records=>{
+ dirty=true
+ let rescan=false
+ for(const r of records){
+ if(r.target.matches?.(magneticTargets))magnet(r.target)
+ for(const node of [...r.addedNodes,...r.removedNodes]){
+ if(node.nodeType===1&&(node.matches(magneticTargets)||node.querySelector(magneticTargets)))rescan=true
+ }
+ }
+ if(rescan)scan()
+})
+scan()
+observer.observe(document.body,{childList:true,subtree:true})
+new ResizeObserver(()=>{dirty=true}).observe(document.body)
+const search=one('#search'),wrap=make('div','findM','<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg>')
+search.before(wrap);wrap.append(search)
+const grow=()=>wrap.classList.toggle('expanded',document.activeElement===search||!!search.value)
+for(const name of ['focus','blur','input'])search.addEventListener(name,grow)
+search.addEventListener('keydown',e=>{if(e.key==='Escape'){search.value='';search.dispatchEvent(new Event('input'));search.blur()}})
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus();search.select()}})
+search.title='Search lessons · Ctrl / ⌘ K'
+const favoriteKey=(name,i)=>'favorite.'+name+'.'+i
+if(hub){
+ const list=one('#list'),resume=one('#resume'),rail=make('div','rail','<i></i>')
+ const h=one('section h2');h.replaceWith(rail)
+ const names=['All courses','Favorites','Review'],tabs=names.map((n,i)=>{let b=button(n,'');b.onclick=()=>pick(i);rail.append(b);return b})
+ const slider=one('i',rail)
+ let page=0
+ function position(){
+ const b=tabs[page];slider.style.left=b.offsetLeft+'px';slider.style.right=(rail.clientWidth-b.offsetLeft-b.offsetWidth)+'px'
+ }
+ function pick(i){
+ slider.style.translate=''
+ slider.className=i>page?'forward':i<page?'back':''
+ page=i;tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));position()
+ if(i===0){renderHub();many('article').forEach(e=>e.classList.add('handoff'));return}
+ const saved=make('div','savedM'),keys={algorithms:'A',analysis:'M',circuits:'C',physics:'P',oop:'O'}
+ for(const [slug,name,,,,lessons] of courses)lessons.forEach((title,j)=>{
+ if(get(i===1?favoriteKey(name,j+1):'review.'+keys[slug]+(j+1))!=='1')return
+ const link=make('a'),caption=make('small');link.href=slug+'.html?lesson='+(j+1);caption.textContent=name+' · '+(j+1);link.append(title,caption);saved.append(link)
+ })
+ if(!saved.children.length)saved.textContent=i===1?'Select the heart in any lesson to save it here.':'Mark a lesson for review at the bottom of its page.'
+ list.replaceChildren(saved)
+ }
+ function update(){if(page!==0)renderHub();pick(page);if(resume.textContent)magnet(resume)}
+ onpageshow=onstorage=update;update();new ResizeObserver(position).observe(rail)
+ return
+}
+const nav=one('nav'),whole=one('#whole'),print=one('nav button[onclick]'),more=make('div','moreM'),trigger=button('•••'),menu=make('div','moreMenu')
+trigger.setAttribute('aria-label','More lesson options');trigger.setAttribute('aria-expanded','false')
+whole.before(more);more.append(trigger,menu);menu.append(whole);if(print)menu.append(print)
+function toggle(v){more.classList.toggle('opened',v);trigger.setAttribute('aria-expanded',String(v))}
+trigger.onclick=()=>toggle(!more.classList.contains('opened'))
+document.addEventListener('click',e=>{if(!trigger.contains(e.target))toggle(false)})
+document.addEventListener('focusin',e=>{if(!more.contains(e.target))toggle(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&more.classList.contains('opened')){toggle(false);trigger.focus()}})
+new ResizeObserver(()=>nav.style.setProperty('--nav-bottom',nav.offsetHeight+'px')).observe(nav)
+function pulse(b){
+ if(reduced.matches)return
+ b.classList.remove('busy');void b.offsetWidth;b.classList.add('busy')
+ clearTimeout(b.restoreM);b.restoreM=setTimeout(()=>b.classList.remove('busy'),480)
+}
+function hold(b){
+ if(!b||b.classList.contains('hold'))return
+ const reset=b.onclick;if(!reset)return
+ b.onclick=null;b.classList.add('hold');b.textContent='Hold to reset';b.title='Hold for 0.85 seconds. Release early to cancel. Keyboard: hold Space or Enter.'
+ let timer=0,release=0
+ function cancel(){clearTimeout(timer);timer=0;b.classList.remove('holding')}
+ function begin(){
+ if(timer)return
+ clearTimeout(release);b.textContent='Hold to reset';b.classList.add('holding')
+ timer=setTimeout(()=>{cancel();if(!b.isConnected||document.hidden)return;reset();b.textContent='Reset ✓';release=setTimeout(()=>b.textContent='Hold to reset',1100)},850)
+ }
+ b.onpointerdown=e=>{if(e.isPrimary&&e.button===0){b.setPointerCapture(e.pointerId);begin()}}
+ b.onpointermove=e=>{if(!timer)return;const r=b.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)cancel()}
+ b.onpointerup=b.onpointercancel=b.onlostpointercapture=b.onblur=cancel
+ b.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat)begin()}else cancel()}
+ b.onkeyup=cancel;b.oncontextmenu=e=>e.preventDefault()
+ b.onclick=e=>{e.preventDefault();if(e.detail===0&&!timer&&confirm('Reset this code to its original version?'))reset()}
+ window.addEventListener('blur',cancel,{signal:studyAbort.signal})
+ studyAbort.signal.addEventListener('abort',cancel,{once:true})
+}
+const bubble=make('div','tiltM');bubble.setAttribute('aria-hidden','true');document.body.append(bubble)
+let hide,settle,prev=0,time=0,owner
+function tip(el){
+ const r=el.getBoundingClientRect(),pct=(el.value-el.min)/((+el.max||100)-el.min||1),now=performance.now()
+ const x=r.left+8+pct*(r.width-16),speed=owner===el&&now-time<150?(x-prev)/Math.max(8,now-time):0
+ owner=el;prev=x;time=now
+ const val=el.getAttribute('aria-valuetext')||el.value
+ bubble.textContent=val.split('→')[0].split('=').pop().trim()
+ bubble.classList.add('live')
+ const w=bubble.offsetWidth
+ bubble.style.left=Math.max(8,Math.min(innerWidth-w-8,x-w/2))+'px'
+ bubble.style.top=Math.max(4,r.top-40)+'px'
+ bubble.style.rotate=(reduced.matches?0:Math.min(31,Math.max(-31,-speed*21)))+'deg'
+ clearTimeout(settle);clearTimeout(hide)
+ settle=setTimeout(()=>bubble.style.rotate='0deg',95)
+ hide=setTimeout(()=>bubble.classList.remove('live'),820)
+}
+document.addEventListener('input',e=>{if(e.target.type==='range')tip(e.target)})
+window.addEventListener('scroll',()=>bubble.classList.remove('live'),{passive:true})
+function love(doc,n){
+ const uid='heartM'+n,path='M16 28C12 24 2 17 2 10.5C2 3 11 1 16 7C21 1 30 3 30 10.5C30 17 20 24 16 28Z'
+ const b=button('<svg aria-hidden="true" width="27" height="27" viewBox="0 0 32 32"><defs><clipPath id="'+uid+'"><path d="'+path+'"/></clipPath></defs><g clip-path="url(#'+uid+')"><g class="waveM"><path class="surf" fill="#ff536d" d="M-25 0Q-16 -5 -6 0T14 0T34 0T54 0V60H-25Z"/><path stroke="white" opacity=".65" stroke-width="2" stroke-linecap="round" d="M6 11Q6 7 10 7"/></g></g><path fill="none" stroke="currentColor" stroke-width="1.7" d="'+path+'"/></svg><span></span>','m-btn loveM')
+ const key=favoriteKey(course,n)
+ function set(on){b.setAttribute('aria-pressed',String(on));one('span:not(.pullLabel)',b).textContent=on?'Saved':'Favorite';b.title=on?'Remove from favorites':'Save to favorites'}
+ set(get(key)==='1');b.onclick=()=>{const v=b.getAttribute('aria-pressed')!=='true';save(key,+v);set(v)}
+ one('header',doc).append(b)
+}
+function mount(){
+ reset()
+ grow();bubble.classList.remove('live')
+ const root=one('main')
+ many('.doc',root).forEach((doc,i)=>{
+ if(one('.loveM',doc))return
+ love(doc,active===-1?i+1:active)
+ if(active!==-1)one('header',doc).classList.add('handoff')
+ many('input[type=checkbox]',doc).forEach(c=>{c.classList.add('squash');c.addEventListener('change',()=>{c.classList.toggle('toOn',c.checked);c.classList.toggle('toOff',!c.checked)})})
+ many('.tryNumber,.codeRoom',doc).forEach(panel=>{
+ const [run,reset]=many('button',panel)
+ run.classList.add('runM');magnet(run)
+ const form=panel.tagName==='FORM'
+ if(form)panel.addEventListener('submit',()=>pulse(run))
+ else{const check=run.onclick;run.onclick=()=>{pulse(run);check()};hold(reset)}
+ })
+ many('.openModel,footer a:last-child',doc).forEach(magnet)
+ })
+ many('.grid .card',root).forEach(e=>e.classList.add('handoff'))
+ scan()
+}
+window.motionMount=mount
+mount()
+})()
+
 </script></html>
